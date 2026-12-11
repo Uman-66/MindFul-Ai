@@ -422,10 +422,8 @@ The original research direction remains a clear roadmap, if the product is ever 
 
 | Member | Role |
 |---|---|
-| **Staeish** | Frontend |
-| **Laraib** | Frontend |
-| **Rumman** | Backend and engineering |
-| **Ali** | Backend and engineering |
+| **Muhammad Rumman Aslam** 
+| **Mariam Tahir** 
 
 All four members worked together on the AI track: prompts, model selection, labeled evaluation data, and evaluation.
 
