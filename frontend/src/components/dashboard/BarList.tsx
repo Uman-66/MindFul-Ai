@@ -1,0 +1,67 @@
+import { Box, Typography } from '@mui/material';
+
+import { tokens } from '../../theme';
+import type { BarItem } from './helpers';
+
+export type BarListProps = {
+  items: BarItem[];
+  /** Shown when there is nothing to draw. */
+  emptyLine?: string;
+};
+
+/** Horizontal bars with a plain label and a percentage. */
+export default function BarList({ items, emptyLine }: BarListProps) {
+  if (items.length === 0) {
+    return (
+      <Typography variant="body1" color="text.secondary">
+        {emptyLine ?? 'Nothing to show for this day.'}
+      </Typography>
+    );
+  }
+
+  return (
+    <Box
+      component="ul"
+      sx={{ listStyle: 'none', m: 0, p: 0, display: 'flex', flexDirection: 'column', gap: 2 }}
+    >
+      {items.map((item) => (
+        <Box component="li" key={item.key}>
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'baseline',
+              justifyContent: 'space-between',
+              gap: 2,
+              mb: 0.5,
+            }}
+          >
+            <Typography variant="subtitle2" component="span">
+              {item.label}
+            </Typography>
+            <Typography variant="subtitle2" component="span" color="text.secondary">
+              {item.percent}%
+            </Typography>
+          </Box>
+          <Box
+            aria-hidden
+            sx={{
+              height: 8,
+              borderRadius: tokens.radii.pill,
+              bgcolor: tokens.colors.border,
+              overflow: 'hidden',
+            }}
+          >
+            <Box
+              sx={{
+                height: '100%',
+                width: `${item.percent}%`,
+                borderRadius: tokens.radii.pill,
+                bgcolor: 'primary.main',
+              }}
+            />
+          </Box>
+        </Box>
+      ))}
+    </Box>
+  );
+}

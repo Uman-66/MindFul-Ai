@@ -1,0 +1,66 @@
+import { Box, Typography } from '@mui/material';
+import ArrowUpwardRoundedIcon from '@mui/icons-material/ArrowUpwardRounded';
+import ArrowDownwardRoundedIcon from '@mui/icons-material/ArrowDownwardRounded';
+import RemoveIcon from '@mui/icons-material/Remove';
+
+import { tokens } from '../../theme';
+import type { Trajectory } from './helpers';
+
+export type TrajectoryCardProps = {
+  data: Trajectory | null;
+};
+
+/** Arrow plus plain words about the last few days. */
+export default function TrajectoryCard({ data }: TrajectoryCardProps) {
+  if (!data) {
+    return (
+      <Typography variant="body1" color="text.secondary">
+        Save a few more days to see a direction.
+      </Typography>
+    );
+  }
+
+  const colour =
+    data.direction === 'up'
+      ? tokens.colors.warning
+      : data.direction === 'down'
+        ? tokens.colors.success
+        : tokens.colors.textSecondary;
+
+  const Icon =
+    data.direction === 'up'
+      ? ArrowUpwardRoundedIcon
+      : data.direction === 'down'
+        ? ArrowDownwardRoundedIcon
+        : RemoveIcon;
+
+  return (
+    <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 2 }}>
+      <Box
+        aria-hidden
+        sx={{
+          flexShrink: 0,
+          width: 40,
+          height: 40,
+          borderRadius: '50%',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          bgcolor: tokens.colors.background,
+          color: colour,
+          lineHeight: 0,
+        }}
+      >
+        <Icon fontSize="small" />
+      </Box>
+      <Box sx={{ minWidth: 0 }}>
+        <Typography variant="h2" component="p">
+          {data.headline}
+        </Typography>
+        <Typography variant="body1" color="text.secondary">
+          {data.detail}
+        </Typography>
+      </Box>
+    </Box>
+  );
+}
