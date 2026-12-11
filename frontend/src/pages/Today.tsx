@@ -12,6 +12,7 @@ import type { CheckinStep } from '../components/today/CheckinSteps';
 import WeekDots from '../components/today/WeekDots';
 import type { WeekDay } from '../components/today/WeekDots';
 import { TodayError, TodayLoading } from '../components/today/TodayStates';
+import { staggerChildrenSx } from '../components/motion/styles';
 import { entries } from '../mock/entries';
 import profile from '../mock/profile';
 
@@ -132,7 +133,7 @@ export default function Today() {
       : `${data.streak} ${data.streak === 1 ? 'day' : 'days'} in a row`;
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, ...staggerChildrenSx }}>
       <PageTitle
         title={`Hello, ${profile.name.split(' ')[0]}`}
         subtitle={data.todayLabel}

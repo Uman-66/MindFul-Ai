@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Box, ButtonBase, Typography } from '@mui/material';
 
+import { liftSx } from '../motion/styles';
 import { tokens } from '../../theme';
 
 export type SettingRowProps = {
@@ -70,7 +71,16 @@ export default function SettingRow({
       <ButtonBase
         component={Link}
         to={to}
-        sx={{ ...rowSx, textDecoration: 'none', '&:hover': { bgcolor: tokens.colors.primaryLight } }}
+        sx={{
+          ...rowSx,
+          ...liftSx,
+          textDecoration: 'none',
+          '&:hover': {
+            bgcolor: tokens.colors.primaryLight,
+            transform: 'translateY(-1px)',
+            boxShadow: tokens.shadows.lift,
+          },
+        }}
       >
         {body}
       </ButtonBase>
@@ -81,7 +91,15 @@ export default function SettingRow({
     return (
       <ButtonBase
         onClick={onClick}
-        sx={{ ...rowSx, '&:hover': { bgcolor: tokens.colors.primaryLight } }}
+        sx={{
+          ...rowSx,
+          ...liftSx,
+          '&:hover': {
+            bgcolor: tokens.colors.primaryLight,
+            transform: 'translateY(-1px)',
+            boxShadow: tokens.shadows.lift,
+          },
+        }}
       >
         {body}
       </ButtonBase>

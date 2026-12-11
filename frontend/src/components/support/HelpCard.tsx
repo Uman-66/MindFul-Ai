@@ -5,6 +5,7 @@ import { Box, ButtonBase, Card, Typography } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 
+import { liftSx } from '../motion/styles';
 import { tokens } from '../../theme';
 
 const iconBox = {
@@ -16,7 +17,7 @@ const iconBox = {
   alignItems: 'center',
   justifyContent: 'center',
   bgcolor: tokens.colors.primaryLight,
-  color: tokens.colors.primaryDark,
+  color: tokens.colors.primarySoftText,
   lineHeight: 0,
 } as const;
 
@@ -28,26 +29,29 @@ export type HelpCardProps = {
   children: ReactNode;
 };
 
+const buttonSx = {
+  width: '100%',
+  display: 'flex',
+  alignItems: 'center',
+  gap: 2,
+  p: 2,
+  textAlign: 'left',
+  color: 'text.primary',
+  borderRadius: `${tokens.radii.card}px`,
+} as const;
+
 /** One help card that opens in place. */
 export function HelpCard({ title, summary, icon, children }: HelpCardProps) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
 
   return (
-    <Card>
+    <Card sx={liftSx}>
       <ButtonBase
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-controls={panelId}
-        sx={{
-          width: '100%',
-          display: 'flex',
-          alignItems: 'center',
-          gap: 2,
-          p: 2,
-          textAlign: 'left',
-          color: 'text.primary',
-        }}
+        sx={buttonSx}
       >
         <Box aria-hidden sx={iconBox}>
           {icon}
@@ -66,6 +70,7 @@ export function HelpCard({ title, summary, icon, children }: HelpCardProps) {
             flexShrink: 0,
             lineHeight: 0,
             color: 'text.secondary',
+            transition: `transform ${tokens.motion.fast} ease-out`,
             transform: open ? 'rotate(180deg)' : 'none',
           }}
         >
@@ -76,7 +81,13 @@ export function HelpCard({ title, summary, icon, children }: HelpCardProps) {
       {open ? (
         <Box
           id={panelId}
-          sx={{ px: 2, pb: 2, pt: 2, borderTop: `1px solid ${tokens.colors.border}` }}
+          sx={{
+            px: 2,
+            pb: 2,
+            pt: 2,
+            borderTop: `1px solid ${tokens.colors.border}`,
+            animation: 'mp-fade 180ms ease-out both',
+          }}
         >
           {children}
         </Box>
@@ -95,20 +106,11 @@ export type HelpLinkCardProps = {
 /** One help card that opens another page. */
 export function HelpLinkCard({ title, summary, icon, to }: HelpLinkCardProps) {
   return (
-    <Card>
+    <Card sx={liftSx}>
       <ButtonBase
         component={Link}
         to={to}
-        sx={{
-          width: '100%',
-          display: 'flex',
-          alignItems: 'center',
-          gap: 2,
-          p: 2,
-          textAlign: 'left',
-          textDecoration: 'none',
-          color: 'text.primary',
-        }}
+        sx={{ ...buttonSx, textDecoration: 'none' }}
       >
         <Box aria-hidden sx={iconBox}>
           {icon}

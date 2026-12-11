@@ -353,11 +353,6 @@ export default function Voice() {
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                '@keyframes mpVoicePulse': {
-                  '0%': { transform: 'scale(0.9)', opacity: 0.9 },
-                  '70%': { transform: 'scale(1.35)', opacity: 0 },
-                  '100%': { transform: 'scale(1.35)', opacity: 0 },
-                },
               }}
             >
               {recording ? (
@@ -365,11 +360,10 @@ export default function Voice() {
                   aria-hidden
                   sx={{
                     position: 'absolute',
-                    width: 96,
-                    height: 96,
+                    width: 108,
+                    height: 108,
                     borderRadius: '50%',
                     bgcolor: tokens.colors.accentLight,
-                    animation: 'mpVoicePulse 1.8s ease-out infinite',
                   }}
                 />
               ) : null}
@@ -383,7 +377,7 @@ export default function Voice() {
                   height: 96,
                   borderRadius: '50%',
                   bgcolor: tokens.colors.accent,
-                  color: tokens.colors.surface,
+                  color: tokens.colors.onAccent,
                   '&:hover': { bgcolor: tokens.colors.accent },
                   '&:focus-visible': {
                     outline: `2px solid ${tokens.colors.focusRing}`,

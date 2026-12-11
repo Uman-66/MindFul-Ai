@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
-import { Box, Typography } from '@mui/material';
+import { Box, Typography, useTheme } from '@mui/material';
 
+import usePrefersReducedMotion from '../motion/usePrefersReducedMotion';
 import { tokens } from '../../theme';
 import type { TrendPoint } from '../../types';
 import { parseIso, shortDate } from './helpers';
@@ -67,6 +68,11 @@ function curvePath(coords: Array<{ x: number; y: number }>): string {
  */
 export default function TrendChart({ points, label }: TrendChartProps) {
   const [active, setActive] = useState<number | null>(null);
+  const theme = useTheme();
+  const reduced = usePrefersReducedMotion();
+
+  // A new set of values restarts the draw, once.
+  const signature = points.map((point) => `${point.date}:${point.value}`).join('|');
 
   if (points.length < 2) {
     return (
@@ -75,6 +81,12 @@ export default function TrendChart({ points, label }: TrendChartProps) {
       </Typography>
     );
   }
+
+  const gridColour = theme.palette.divider;
+  const lineColour = theme.palette.primary.main;
+  const areaColour = theme.palette.secondary.main;
+  const dotColour = theme.palette.background.paper;
+  const axisColour = theme.palette.text.secondary;
 
   const count = points.length;
   const coords = points.map((point, index) => ({
@@ -133,7 +145,7 @@ export default function TrendChart({ points, label }: TrendChartProps) {
                 transform: 'translateY(-50%)',
                 fontSize: 11,
                 lineHeight: 1,
-                color: tokens.colors.textSecondary,
+                color: axisColour,
               }}
             >
               {value}
@@ -167,26 +179,31 @@ export default function TrendChart({ points, label }: TrendChartProps) {
                 x2={100}
                 y1={100 - value}
                 y2={100 - value}
-                stroke={tokens.colors.border}
+                stroke={gridColour}
                 strokeWidth={1}
                 vectorEffect="non-scaling-stroke"
               />
             ))}
-            <path
-              d={area}
-              fill={tokens.colors.accent}
-              fillOpacity={0.16}
-              stroke="none"
-            />
-            <path
-              d={line}
-              fill="none"
-              stroke={tokens.colors.primary}
-              strokeWidth={2.5}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              vectorEffect="non-scaling-stroke"
-            />
+            {/* The line draws itself in from the left, once per set of values. */}
+            <g
+              key={signature}
+              style={
+                reduced
+                  ? undefined
+                  : { animation: `mp-reveal 700ms ${tokens.motion.easeOut} 60ms both` }
+              }
+            >
+              <path d={area} fill={areaColour} fillOpacity={0.16} stroke="none" />
+              <path
+                d={line}
+                fill="none"
+                stroke={lineColour}
+                strokeWidth={2.5}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                vectorEffect="non-scaling-stroke"
+              />
+            </g>
           </Box>
 
           {coords.map((point, index) => {
@@ -203,9 +220,13 @@ export default function TrendChart({ points, label }: TrendChartProps) {
                   height: isActive ? 12 : 9,
                   transform: 'translate(-50%, -50%)',
                   borderRadius: '50%',
-                  bgcolor: isActive ? tokens.colors.primary : tokens.colors.surface,
-                  border: `2px solid ${tokens.colors.primary}`,
+                  bgcolor: isActive ? lineColour : dotColour,
+                  border: `2px solid ${lineColour}`,
                   boxSizing: 'border-box',
+                  transition: `background-color ${tokens.motion.fast} ease-out`,
+                  ...(reduced
+                    ? {}
+                    : { animation: 'mp-fade 240ms ease-out 520ms both' }),
                 }}
               />
             );
@@ -265,6 +286,7 @@ export default function TrendChart({ points, label }: TrendChartProps) {
                 py: 0.5,
                 whiteSpace: 'nowrap',
                 zIndex: 1,
+                animation: 'mp-fade 120ms ease-out both',
               }}
             >
               <Typography variant="caption" component="span" sx={{ display: 'block' }}>
@@ -308,7 +330,7 @@ export default function TrendChart({ points, label }: TrendChartProps) {
                       : 'translateX(-50%)',
                 fontSize: 11,
                 lineHeight: 1.5,
-                color: tokens.colors.textSecondary,
+                color: axisColour,
                 whiteSpace: 'nowrap',
               }}
             >

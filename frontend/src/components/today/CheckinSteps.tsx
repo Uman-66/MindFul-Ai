@@ -18,6 +18,8 @@ export type CheckinStepsProps = {
  * A filled circle with a tick means the step is done.
  */
 export default function CheckinSteps({ steps }: CheckinStepsProps) {
+  const ease = `background-color ${tokens.motion.fast} ease-out, border-color ${tokens.motion.fast} ease-out, color ${tokens.motion.fast} ease-out`;
+
   return (
     <Box component="ol" sx={{ display: 'flex', m: 0, p: 0, listStyle: 'none' }}>
       {steps.map((step, index) => (
@@ -37,6 +39,7 @@ export default function CheckinSteps({ steps }: CheckinStepsProps) {
                 height: 2,
                 zIndex: 0,
                 bgcolor: step.done ? 'primary.light' : tokens.colors.border,
+                transition: ease,
               }}
             />
           ) : null}
@@ -57,7 +60,8 @@ export default function CheckinSteps({ steps }: CheckinStepsProps) {
               border: `1px solid ${
                 step.done ? tokens.colors.primary : tokens.colors.border
               }`,
-              color: step.done ? tokens.colors.surface : tokens.colors.textSecondary,
+              color: step.done ? tokens.colors.onPrimary : tokens.colors.textSecondary,
+              transition: ease,
             }}
           >
             {step.done ? (

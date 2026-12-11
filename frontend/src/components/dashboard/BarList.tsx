@@ -24,7 +24,7 @@ export default function BarList({ items, emptyLine }: BarListProps) {
       component="ul"
       sx={{ listStyle: 'none', m: 0, p: 0, display: 'flex', flexDirection: 'column', gap: 2 }}
     >
-      {items.map((item) => (
+      {items.map((item, index) => (
         <Box component="li" key={item.key}>
           <Box
             sx={{
@@ -57,6 +57,9 @@ export default function BarList({ items, emptyLine }: BarListProps) {
                 width: `${item.percent}%`,
                 borderRadius: tokens.radii.pill,
                 bgcolor: 'primary.main',
+                transformOrigin: 'left center',
+                animation: 'mp-bar 520ms cubic-bezier(0.2, 0, 0, 1) both',
+                animationDelay: `${Math.min(index * 60, 300)}ms`,
               }}
             />
           </Box>

@@ -1,11 +1,39 @@
 import { createTheme } from '@mui/material/styles';
+import type { Theme } from '@mui/material/styles';
+
+/** The two modes the app can show. */
+export type ThemeMode = 'light' | 'dark';
 
 /**
- * Raw design tokens.
- * Pages can import these when they need a literal colour, radius or shadow.
+ * One colour set per mode. Both sets use the same key names,
+ * so a component can switch mode without knowing the palette.
  */
-export const tokens = {
-  colors: {
+export type PaletteTokens = {
+  background: string;
+  surface: string;
+  border: string;
+  textPrimary: string;
+  textSecondary: string;
+  primary: string;
+  primaryDark: string;
+  primaryLight: string;
+  /** Readable text on a soft primary tint. */
+  primarySoftText: string;
+  /** Readable text on a solid primary fill. */
+  onPrimary: string;
+  accent: string;
+  accentLight: string;
+  /** Readable text on a solid accent fill. */
+  onAccent: string;
+  success: string;
+  warning: string;
+  error: string;
+  focusRing: string;
+  skeleton: string;
+};
+
+export const palettes: Record<ThemeMode, PaletteTokens> = {
+  light: {
     background: '#F7F9FC',
     surface: '#FFFFFF',
     border: '#E2E8F0',
@@ -14,12 +42,93 @@ export const tokens = {
     primary: '#4F46E5',
     primaryDark: '#3730A3',
     primaryLight: '#EEF2FF',
+    primarySoftText: '#3730A3',
+    onPrimary: '#FFFFFF',
     accent: '#14B8A6',
     accentLight: '#CCFBF1',
+    onAccent: '#0F172A',
     success: '#22C55E',
     warning: '#F59E0B',
     error: '#EF4444',
     focusRing: '#6366F1',
+    skeleton: '#E8EDF5',
+  },
+  dark: {
+    background: '#0B1020',
+    surface: '#131A2E',
+    border: '#243049',
+    textPrimary: '#E7EDF7',
+    textSecondary: '#93A2BC',
+    primary: '#818CF8',
+    primaryDark: '#6366F1',
+    primaryLight: '#1E2745',
+    primarySoftText: '#C7D2FE',
+    onPrimary: '#0B1020',
+    accent: '#2DD4BF',
+    accentLight: '#10302C',
+    onAccent: '#0B1020',
+    success: '#4ADE80',
+    warning: '#FBBF24',
+    error: '#F59E0B',
+    focusRing: '#A5B4FC',
+    skeleton: '#1B2338',
+  },
+};
+
+export const shadows: Record<ThemeMode, { card: string; lift: string }> = {
+  light: {
+    card: '0 1px 2px rgba(15,23,42,0.06)',
+    lift: '0 4px 12px rgba(15,23,42,0.10)',
+  },
+  dark: {
+    card: '0 1px 2px rgba(0,0,0,0.45)',
+    lift: '0 6px 16px rgba(0,0,0,0.55)',
+  },
+};
+
+/** `textPrimary` becomes `--mp-text-primary`. */
+function varName(key: string, prefix = 'mp'): string {
+  return `--${prefix}-${key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}`;
+}
+
+function cssVars(mode: ThemeMode): Record<string, string> {
+  const palette = palettes[mode];
+  const out: Record<string, string> = {};
+
+  (Object.keys(palette) as Array<keyof PaletteTokens>).forEach((key) => {
+    out[varName(key)] = palette[key];
+  });
+
+  out['--mp-shadow-card'] = shadows[mode].card;
+  out['--mp-shadow-lift'] = shadows[mode].lift;
+  return out;
+}
+
+/**
+ * Raw design tokens for pages that need a literal value.
+ * Colours point at CSS variables, so they follow the active mode.
+ * Do not write a hex value in a page.
+ */
+export const tokens = {
+  colors: {
+    background: 'var(--mp-background)',
+    surface: 'var(--mp-surface)',
+    border: 'var(--mp-border)',
+    textPrimary: 'var(--mp-text-primary)',
+    textSecondary: 'var(--mp-text-secondary)',
+    primary: 'var(--mp-primary)',
+    primaryDark: 'var(--mp-primary-dark)',
+    primaryLight: 'var(--mp-primary-light)',
+    primarySoftText: 'var(--mp-primary-soft-text)',
+    onPrimary: 'var(--mp-on-primary)',
+    accent: 'var(--mp-accent)',
+    accentLight: 'var(--mp-accent-light)',
+    onAccent: 'var(--mp-on-accent)',
+    success: 'var(--mp-success)',
+    warning: 'var(--mp-warning)',
+    error: 'var(--mp-error)',
+    focusRing: 'var(--mp-focus-ring)',
+    skeleton: 'var(--mp-skeleton)',
   },
   radii: {
     card: 12,
@@ -27,97 +136,227 @@ export const tokens = {
     pill: 999,
   },
   shadows: {
-    card: '0 1px 2px rgba(15,23,42,0.06)',
+    card: 'var(--mp-shadow-card)',
+    lift: 'var(--mp-shadow-lift)',
+  },
+  motion: {
+    fast: '120ms',
+    page: '180ms',
+    easeOut: 'cubic-bezier(0.2, 0, 0, 1)',
   },
 } as const;
 
-const colors = tokens.colors;
+/** Keyframes used by pages. Defined once, in the global sheet. */
+const keyframes = {
+  '@keyframes mp-rise': {
+    from: { opacity: 0, transform: 'translateY(8px)' },
+    to: { opacity: 1, transform: 'none' },
+  },
+  '@keyframes mp-fade': {
+    from: { opacity: 0 },
+    to: { opacity: 1 },
+  },
+  '@keyframes mp-bar': {
+    from: { transform: 'scaleX(0)' },
+    to: { transform: 'scaleX(1)' },
+  },
+  '@keyframes mp-reveal': {
+    from: { clipPath: 'inset(-6% 100% -6% 0)' },
+    to: { clipPath: 'inset(-6% 0 -6% 0)' },
+  },
+};
 
-export const theme = createTheme({
-  palette: {
-    mode: 'light',
-    background: { default: colors.background, paper: colors.surface },
-    divider: colors.border,
-    text: { primary: colors.textPrimary, secondary: colors.textSecondary },
-    primary: {
-      main: colors.primary,
-      dark: colors.primaryDark,
-      light: colors.primaryLight,
-      contrastText: '#FFFFFF',
+/** Every change becomes instant when the user asks for less motion. */
+const reducedMotion = {
+  '@media (prefers-reduced-motion: reduce)': {
+    '*, *::before, *::after': {
+      animationDuration: '1ms !important',
+      animationDelay: '0ms !important',
+      animationIterationCount: '1 !important',
+      transitionDuration: '1ms !important',
+      transitionDelay: '0ms !important',
+      scrollBehavior: 'auto !important',
     },
-    secondary: {
-      main: colors.accent,
-      light: colors.accentLight,
-      contrastText: '#0F172A',
-    },
-    success: { main: colors.success },
-    warning: { main: colors.warning },
-    error: { main: colors.error },
   },
-  shape: { borderRadius: tokens.radii.control },
-  typography: {
-    fontFamily:
-      'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
-    fontSize: 16,
-    h1: { fontSize: 28, fontWeight: 700, lineHeight: 1.5 },
-    h2: { fontSize: 20, fontWeight: 600, lineHeight: 1.5 },
-    body1: { fontSize: 16, fontWeight: 400, lineHeight: 1.5 },
-    subtitle2: { fontSize: 14, fontWeight: 500, lineHeight: 1.5 },
-    caption: { fontSize: 12, fontWeight: 400, lineHeight: 1.5 },
-    button: { fontSize: 14, fontWeight: 500, textTransform: 'none' },
-  },
-  components: {
-    MuiCssBaseline: {
-      styleOverrides: {
-        body: { backgroundColor: colors.background, lineHeight: 1.5 },
+};
+
+/** Build the MUI theme for one mode. */
+export function createAppTheme(mode: ThemeMode): Theme {
+  const c = palettes[mode];
+  const dark = mode === 'dark';
+
+  return createTheme({
+    palette: {
+      mode,
+      background: { default: c.background, paper: c.surface },
+      divider: c.border,
+      text: { primary: c.textPrimary, secondary: c.textSecondary },
+      primary: {
+        main: c.primary,
+        dark: c.primaryDark,
+        light: c.primaryLight,
+        contrastText: c.onPrimary,
       },
+      secondary: {
+        main: c.accent,
+        light: c.accentLight,
+        dark: c.accent,
+        contrastText: c.onAccent,
+      },
+      success: { main: c.success },
+      warning: { main: c.warning },
+      error: { main: c.error },
+      ...(dark
+        ? {
+            action: {
+              disabled: c.textSecondary,
+              disabledBackground: c.border,
+              disabledOpacity: 0.7,
+            },
+          }
+        : {}),
     },
-    MuiPaper: {
-      styleOverrides: { root: { backgroundImage: 'none' } },
+    shape: { borderRadius: tokens.radii.control },
+    typography: {
+      fontFamily:
+        'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+      fontSize: 16,
+      h1: { fontSize: 28, fontWeight: 700, lineHeight: 1.5 },
+      h2: { fontSize: 20, fontWeight: 600, lineHeight: 1.5 },
+      body1: { fontSize: 16, fontWeight: 400, lineHeight: 1.5 },
+      subtitle2: { fontSize: 14, fontWeight: 500, lineHeight: 1.5 },
+      caption: { fontSize: 12, fontWeight: 400, lineHeight: 1.5 },
+      button: { fontSize: 14, fontWeight: 500, textTransform: 'none' },
     },
-    MuiCard: {
-      styleOverrides: {
-        root: {
-          borderRadius: tokens.radii.card,
-          border: `1px solid ${colors.border}`,
-          boxShadow: tokens.shadows.card,
-          backgroundImage: 'none',
+    components: {
+      MuiCssBaseline: {
+        styleOverrides: {
+          ':root': cssVars('light'),
+          ':root[data-theme="dark"]': cssVars('dark'),
+          ...keyframes,
+          ...reducedMotion,
+          html: { colorScheme: mode },
+          body: {
+            backgroundColor: c.background,
+            color: c.textPrimary,
+            lineHeight: 1.5,
+          },
         },
       },
-    },
-    MuiButton: {
-      styleOverrides: {
-        root: { borderRadius: tokens.radii.control, boxShadow: 'none' },
+      MuiPaper: {
+        styleOverrides: { root: { backgroundImage: 'none' } },
       },
-    },
-    MuiButtonBase: {
-      styleOverrides: {
-        root: {
-          '&:focus-visible': {
-            outline: `2px solid ${colors.focusRing}`,
-            outlineOffset: 2,
+      MuiCard: {
+        styleOverrides: {
+          root: {
+            borderRadius: tokens.radii.card,
+            border: `1px solid ${c.border}`,
+            boxShadow: shadows[mode].card,
+            backgroundImage: 'none',
+            transition: `box-shadow ${tokens.motion.fast} ease-out, transform ${tokens.motion.fast} ease-out`,
+          },
+        },
+      },
+      MuiButton: {
+        styleOverrides: {
+          root: {
+            borderRadius: tokens.radii.control,
+            boxShadow: 'none',
+            transition: `background-color ${tokens.motion.fast} ease-out, color ${tokens.motion.fast} ease-out, border-color ${tokens.motion.fast} ease-out, box-shadow ${tokens.motion.fast} ease-out, transform ${tokens.motion.fast} ease-out`,
+            '&:active:not(.Mui-disabled)': { transform: 'translateY(1px)' },
+          },
+          contained: { boxShadow: shadows[mode].card },
+        },
+      },
+      MuiIconButton: {
+        styleOverrides: {
+          root: {
+            transition: `background-color ${tokens.motion.fast} ease-out, color ${tokens.motion.fast} ease-out`,
+          },
+        },
+      },
+      MuiButtonBase: {
+        styleOverrides: {
+          root: {
+            '&:focus-visible': {
+              outline: `2px solid ${c.focusRing}`,
+              outlineOffset: 2,
+            },
+          },
+        },
+      },
+      MuiToggleButton: {
+        styleOverrides: {
+          root: {
+            color: c.textPrimary,
+            borderColor: c.border,
+            transition: `background-color ${tokens.motion.fast} ease-out, color ${tokens.motion.fast} ease-out, border-color ${tokens.motion.fast} ease-out`,
+            '&.Mui-selected': {
+              backgroundColor: c.primaryLight,
+              color: c.primarySoftText,
+              '&:hover': { backgroundColor: c.primaryLight },
+            },
+          },
+        },
+      },
+      MuiSwitch: {
+        styleOverrides: {
+          thumb: {
+            transition: `left ${tokens.motion.fast} ease-out, transform ${tokens.motion.fast} ease-out, background-color ${tokens.motion.fast} ease-out`,
+          },
+          track: {
+            transition: `background-color ${tokens.motion.fast} ease-out, opacity ${tokens.motion.fast} ease-out`,
+          },
+        },
+      },
+      MuiSlider: {
+        styleOverrides: {
+          rail: { backgroundColor: c.border, opacity: 1 },
+          track: { border: 'none' },
+          thumb: {
+            '&:focus-visible': {
+              outline: `2px solid ${c.focusRing}`,
+              outlineOffset: 2,
+            },
+          },
+        },
+      },
+      MuiOutlinedInput: {
+        styleOverrides: {
+          root: {
+            borderRadius: tokens.radii.control,
+            '& fieldset': { borderColor: c.border },
+            '&:hover fieldset': { borderColor: c.textSecondary },
+            '&.Mui-focused fieldset': {
+              borderColor: c.primary,
+              borderWidth: 2,
+            },
+          },
+        },
+      },
+      MuiSkeleton: {
+        styleOverrides: {
+          root: { backgroundColor: c.skeleton },
+        },
+      },
+      MuiChip: {
+        styleOverrides: {
+          root: { borderRadius: tokens.radii.pill },
+        },
+      },
+      MuiLink: {
+        styleOverrides: {
+          root: {
+            '&:focus-visible': {
+              outline: `2px solid ${c.focusRing}`,
+              outlineOffset: 2,
+              borderRadius: 4,
+            },
           },
         },
       },
     },
-    MuiOutlinedInput: {
-      styleOverrides: {
-        root: {
-          borderRadius: tokens.radii.control,
-          '& fieldset': { borderColor: colors.border },
-          '&.Mui-focused fieldset': {
-            borderColor: colors.primary,
-            borderWidth: 2,
-          },
-        },
-      },
-    },
-    MuiChip: {
-      styleOverrides: {
-        root: { borderRadius: tokens.radii.pill },
-      },
-    },
-  },
-});
+  });
+}
 
-export default theme;
+export default createAppTheme('light');

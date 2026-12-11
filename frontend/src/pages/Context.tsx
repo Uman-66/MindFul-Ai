@@ -30,7 +30,7 @@ const WORKLOADS: { value: Workload; label: string }[] = [
   { value: 'high', label: 'High' },
 ];
 
-const STRESS_TRACK = `linear-gradient(90deg, ${tokens.colors.success} 0%, ${tokens.colors.warning} 50%, ${tokens.colors.error} 100%)`;
+const STRESS_TRACK = `linear-gradient(90deg, ${tokens.colors.success} 0%, ${tokens.colors.warning} 100%)`;
 
 /** Shared slider focus ring so every slider is easy to see when tabbed to. */
 const sliderSx = {
@@ -50,9 +50,7 @@ function todayKey() {
 }
 
 function stressColor(rating: number) {
-  if (rating <= 4) return tokens.colors.success;
-  if (rating <= 7) return tokens.colors.warning;
-  return tokens.colors.error;
+  return rating <= 4 ? tokens.colors.success : tokens.colors.warning;
 }
 
 function buildSignals(

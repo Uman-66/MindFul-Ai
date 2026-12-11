@@ -13,6 +13,7 @@ import TuneOutlinedIcon from '@mui/icons-material/TuneOutlined';
 
 import SurfaceCard from '../components/ui/SurfaceCard';
 import WelcomePoint from '../components/welcome/WelcomePoint';
+import { riseSx } from '../components/motion/styles';
 import { WelcomeError, WelcomeLoading } from '../components/welcome/WelcomeStates';
 import { tokens } from '../theme';
 
@@ -128,8 +129,8 @@ export default function Welcome() {
             </Box>
 
             <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0, mt: 3 }}>
-              {POINTS.map(({ title, collects, Icon }) => (
-                <Box component="li" key={title} sx={{ mb: 1.5 }}>
+              {POINTS.map(({ title, collects, Icon }, index) => (
+                <Box component="li" key={title} sx={{ mb: 1.5, ...riseSx(index) }}>
                   <WelcomePoint
                     icon={<Icon fontSize="small" />}
                     title={title}

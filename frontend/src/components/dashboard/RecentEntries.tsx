@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Box, Link as MuiLink, Typography } from '@mui/material';
 
+import { riseSx } from '../motion/styles';
 import { tokens } from '../../theme';
 import type { Entry } from '../../types';
 import { parseIso, shortDate, snippet, stateColour } from './helpers';
@@ -26,7 +27,7 @@ export default function RecentEntries({ items }: RecentEntriesProps) {
       sx={{ listStyle: 'none', m: 0, mx: -1, p: 0, display: 'flex', flexDirection: 'column' }}
     >
       {items.map((entry, index) => (
-        <Box component="li" key={entry.id}>
+        <Box component="li" key={entry.id} sx={riseSx(index, 40, 120)}>
           <MuiLink
             component={Link}
             to={`/dashboard/entry/${entry.id}`}
@@ -40,7 +41,12 @@ export default function RecentEntries({ items }: RecentEntriesProps) {
               borderRadius: `${tokens.radii.control}px`,
               color: 'text.primary',
               borderTop: index === 0 ? 'none' : `1px solid ${tokens.colors.border}`,
-              '&:hover': { bgcolor: tokens.colors.primaryLight },
+              transition: `background-color ${tokens.motion.fast} ease-out, transform ${tokens.motion.fast} ease-out`,
+              '&:hover': {
+                bgcolor: tokens.colors.primaryLight,
+                transform: 'translateY(-1px)',
+              },
+              '&:active': { transform: 'translateY(0)' },
               '&:focus-visible': {
                 outline: `2px solid ${tokens.colors.focusRing}`,
                 outlineOffset: 2,

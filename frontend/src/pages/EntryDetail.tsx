@@ -15,6 +15,7 @@ import {
   voiceSentence,
 } from '../components/dashboard/helpers';
 import { useCheckins } from '../components/checkin/store';
+import { staggerChildrenSx } from '../components/motion/styles';
 import { tokens } from '../theme';
 
 /** One saved day, read in full. */
@@ -52,7 +53,7 @@ export default function EntryDetail() {
 
   if (!entry) {
     return (
-      <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+      <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, ...staggerChildrenSx }}>
         {backLink}
         <SurfaceCard title="Entry not found">
           <Typography variant="body1" color="text.secondary" sx={{ mb: 2.5 }}>
@@ -83,7 +84,7 @@ export default function EntryDetail() {
   const voice = voiceSentence(entry, entries);
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, ...staggerChildrenSx }}>
       {backLink}
 
       <Box>

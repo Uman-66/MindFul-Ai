@@ -7,6 +7,7 @@ import {
   Avatar,
   Box,
   Container,
+  IconButton,
   Link as MuiLink,
   Menu,
   MenuItem,
@@ -19,7 +20,12 @@ import InsightsOutlinedIcon from '@mui/icons-material/InsightsOutlined';
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
 import LogoutOutlinedIcon from '@mui/icons-material/LogoutOutlined';
+import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined';
+import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined';
 
+import PageTransition from './motion/PageTransition';
+import { focusRingSx } from './motion/styles';
+import { useThemeMode } from './theme/ThemeModeProvider';
 import { tokens } from '../theme';
 
 /** The four top-level destinations. */
@@ -41,8 +47,10 @@ export type AppShellProps = {
 export default function AppShell({ children }: AppShellProps) {
   const navigate = useNavigate();
   const location = useLocation();
+  const { mode, toggle } = useThemeMode();
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const menuOpen = Boolean(anchorEl);
+  const dark = mode === 'dark';
 
   return (
     <Box sx={{ minHeight: '100vh', bgcolor: 'background.default' }}>
@@ -62,7 +70,7 @@ export default function AppShell({ children }: AppShellProps) {
             px: { xs: 2, md: 4 },
           }}
         >
-          <Toolbar disableGutters sx={{ minHeight: 64, gap: 3 }}>
+          <Toolbar disableGutters sx={{ minHeight: 64, gap: { xs: 1, md: 3 } }}>
             <Box
               component={Link}
               to="/today"
@@ -72,6 +80,7 @@ export default function AppShell({ children }: AppShellProps) {
                 gap: 1,
                 textDecoration: 'none',
                 color: 'text.primary',
+                ...focusRingSx,
               }}
             >
               <Box
@@ -101,11 +110,13 @@ export default function AppShell({ children }: AppShellProps) {
                     color: 'text.secondary',
                     py: 0.5,
                     borderBottom: '2px solid transparent',
+                    transition: `color ${tokens.motion.fast} ease-out, border-color ${tokens.motion.fast} ease-out`,
                     '&:hover': { color: 'text.primary' },
                     '&.active': {
                       color: 'primary.main',
                       borderBottomColor: 'primary.main',
                     },
+                    ...focusRingSx,
                   }}
                 >
                   {label}
@@ -114,6 +125,20 @@ export default function AppShell({ children }: AppShellProps) {
             </Box>
 
             <Box sx={{ flexGrow: 1 }} />
+
+            <IconButton
+              onClick={toggle}
+              size="small"
+              aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+              sx={{ color: 'text.secondary' }}
+            >
+              {dark ? (
+                <LightModeOutlinedIcon fontSize="small" />
+              ) : (
+                <DarkModeOutlinedIcon fontSize="small" />
+              )}
+            </IconButton>
 
             <Avatar
               component="button"
@@ -126,8 +151,8 @@ export default function AppShell({ children }: AppShellProps) {
                 height: 32,
                 fontSize: 14,
                 fontWeight: 600,
-                bgcolor: 'primary.light',
-                color: 'primary.dark',
+                bgcolor: tokens.colors.primaryLight,
+                color: tokens.colors.primarySoftText,
                 border: 'none',
                 cursor: 'pointer',
               }}
@@ -168,7 +193,7 @@ export default function AppShell({ children }: AppShellProps) {
           maxWidth={false}
           sx={{ maxWidth: 1100, px: { xs: 2, md: 4 }, py: { xs: 3, md: 4 } }}
         >
-          {children}
+          <PageTransition pathname={location.pathname}>{children}</PageTransition>
         </Container>
       </Box>
 
@@ -209,6 +234,8 @@ export default function AppShell({ children }: AppShellProps) {
                   textDecoration: 'none',
                   color: active ? 'primary.main' : 'text.secondary',
                   fontSize: 12,
+                  transition: `color ${tokens.motion.fast} ease-out`,
+                  ...focusRingSx,
                 }}
               >
                 <Icon fontSize="small" />

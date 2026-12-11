@@ -107,7 +107,7 @@ export default function Crisis() {
                         alignItems: 'center',
                         gap: 0.5,
                         fontWeight: 600,
-                        color: tokens.colors.primaryDark,
+                        color: 'primary.main',
                         py: 0.5,
                         ...focusLink,
                       }}
@@ -161,7 +161,7 @@ export default function Crisis() {
                     alignItems: 'center',
                     justifyContent: 'center',
                     bgcolor: tokens.colors.primaryLight,
-                    color: tokens.colors.primaryDark,
+                    color: tokens.colors.primarySoftText,
                     fontWeight: 600,
                     fontSize: 14,
                   }}
