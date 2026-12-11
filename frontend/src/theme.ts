@@ -30,6 +30,14 @@ export type PaletteTokens = {
   error: string;
   focusRing: string;
   skeleton: string;
+  /** Faint dot colour for the surface texture. */
+  texture: string;
+  /** App bar and bottom bar over content. */
+  glass: string;
+  /** Softer line for row dividers. */
+  dividerSoft: string;
+  /** 1px top edge highlight on raised cards. */
+  cardHighlight: string;
 };
 
 export const palettes: Record<ThemeMode, PaletteTokens> = {
@@ -52,6 +60,10 @@ export const palettes: Record<ThemeMode, PaletteTokens> = {
     error: '#EF4444',
     focusRing: '#6366F1',
     skeleton: '#E8EDF5',
+    texture: 'rgba(226,232,240,0.04)',
+    glass: 'rgba(255,255,255,0.74)',
+    dividerSoft: 'rgba(226,232,240,0.65)',
+    cardHighlight: 'rgba(255,255,255,0.9)',
   },
   dark: {
     background: '#0B1020',
@@ -72,19 +84,37 @@ export const palettes: Record<ThemeMode, PaletteTokens> = {
     error: '#F59E0B',
     focusRing: '#A5B4FC',
     skeleton: '#1B2338',
+    texture: 'rgba(36,48,73,0.06)',
+    glass: 'rgba(19,26,46,0.72)',
+    dividerSoft: 'rgba(36,48,73,0.8)',
+    cardHighlight: 'rgba(231,237,247,0.08)',
   },
 };
 
+/** Two layers: one tight, one wide and faint. */
 export const shadows: Record<ThemeMode, { card: string; lift: string }> = {
   light: {
-    card: '0 1px 2px rgba(15,23,42,0.06)',
-    lift: '0 4px 12px rgba(15,23,42,0.10)',
+    card:
+      'inset 0 1px 0 rgba(255,255,255,0.9), 0 1px 2px rgba(15,23,42,0.05), 0 10px 30px -16px rgba(15,23,42,0.20)',
+    lift:
+      'inset 0 1px 0 rgba(255,255,255,0.9), 0 2px 4px rgba(15,23,42,0.06), 0 16px 36px -14px rgba(15,23,42,0.24)',
   },
   dark: {
-    card: '0 1px 2px rgba(0,0,0,0.45)',
-    lift: '0 6px 16px rgba(0,0,0,0.55)',
+    card:
+      'inset 0 1px 0 rgba(231,237,247,0.08), 0 1px 2px rgba(0,0,0,0.45), 0 12px 32px -16px rgba(0,0,0,0.65)',
+    lift:
+      'inset 0 1px 0 rgba(231,237,247,0.10), 0 2px 6px rgba(0,0,0,0.45), 0 18px 40px -14px rgba(0,0,0,0.70)',
   },
 };
+
+/** `#4F46E5` + 0.45 becomes `rgba(79,70,229,0.45)`. */
+function withAlpha(hex: string, alpha: number): string {
+  const value = hex.replace('#', '');
+  const red = parseInt(value.slice(0, 2), 16);
+  const green = parseInt(value.slice(2, 4), 16);
+  const blue = parseInt(value.slice(4, 6), 16);
+  return `rgba(${red},${green},${blue},${alpha})`;
+}
 
 /** `textPrimary` becomes `--mp-text-primary`. */
 function varName(key: string, prefix = 'mp'): string {
@@ -103,6 +133,9 @@ function cssVars(mode: ThemeMode): Record<string, string> {
   out['--mp-shadow-lift'] = shadows[mode].lift;
   return out;
 }
+
+/** Fine dot grid, drawn with a gradient. No image files. */
+const DOTS = 'radial-gradient(var(--mp-texture) 1px, transparent 1px)';
 
 /**
  * Raw design tokens for pages that need a literal value.
@@ -129,6 +162,15 @@ export const tokens = {
     error: 'var(--mp-error)',
     focusRing: 'var(--mp-focus-ring)',
     skeleton: 'var(--mp-skeleton)',
+    texture: 'var(--mp-texture)',
+    glass: 'var(--mp-glass)',
+    dividerSoft: 'var(--mp-divider-soft)',
+    cardHighlight: 'var(--mp-card-highlight)',
+  },
+  /** Faint dot grid for the page and for cards. */
+  texture: {
+    dots: DOTS,
+    size: '14px 14px',
   },
   radii: {
     card: 12,
@@ -184,6 +226,7 @@ const reducedMotion = {
 export function createAppTheme(mode: ThemeMode): Theme {
   const c = palettes[mode];
   const dark = mode === 'dark';
+  const primaryShadow = `0 8px 18px -10px ${withAlpha(c.primary, dark ? 0.75 : 0.55)}`;
 
   return createTheme({
     palette: {
@@ -240,6 +283,9 @@ export function createAppTheme(mode: ThemeMode): Theme {
             backgroundColor: c.background,
             color: c.textPrimary,
             lineHeight: 1.5,
+            backgroundImage: DOTS,
+            backgroundSize: tokens.texture.size,
+            backgroundAttachment: 'fixed',
           },
         },
       },
@@ -252,8 +298,20 @@ export function createAppTheme(mode: ThemeMode): Theme {
             borderRadius: tokens.radii.card,
             border: `1px solid ${c.border}`,
             boxShadow: shadows[mode].card,
-            backgroundImage: 'none',
+            backgroundImage: DOTS,
+            backgroundSize: tokens.texture.size,
             transition: `box-shadow ${tokens.motion.fast} ease-out, transform ${tokens.motion.fast} ease-out`,
+          },
+        },
+      },
+      MuiAppBar: {
+        styleOverrides: {
+          root: {
+            backgroundColor: c.glass,
+            backdropFilter: 'blur(12px)',
+            WebkitBackdropFilter: 'blur(12px)',
+            borderBottom: `1px solid ${c.border}`,
+            boxShadow: 'none',
           },
         },
       },
@@ -265,7 +323,10 @@ export function createAppTheme(mode: ThemeMode): Theme {
             transition: `background-color ${tokens.motion.fast} ease-out, color ${tokens.motion.fast} ease-out, border-color ${tokens.motion.fast} ease-out, box-shadow ${tokens.motion.fast} ease-out, transform ${tokens.motion.fast} ease-out`,
             '&:active:not(.Mui-disabled)': { transform: 'translateY(1px)' },
           },
-          contained: { boxShadow: shadows[mode].card },
+          contained: {
+            boxShadow: primaryShadow,
+            '&:hover': { boxShadow: primaryShadow },
+          },
         },
       },
       MuiIconButton: {

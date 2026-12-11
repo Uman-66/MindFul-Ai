@@ -135,12 +135,14 @@ export default function Today() {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, ...staggerChildrenSx }}>
       <PageTitle
+        kicker="Today"
         title={`Hello, ${profile.name.split(' ')[0]}`}
         subtitle={data.todayLabel}
       />
 
-      <SurfaceCard
-        title="Today's check-in"
+              <SurfaceCard
+          kicker="Steps"
+          title="Today's check-in"
         subtitle={
           data.doneToday
             ? 'All three steps are done. Nice work.'
@@ -182,7 +184,11 @@ export default function Today() {
       </SurfaceCard>
 
       {data.hasEntries ? (
-        <SurfaceCard title="Last 7 days" subtitle="A filled dot means you saved an entry.">
+        <SurfaceCard
+          kicker="Week"
+          title="Last 7 days"
+          subtitle="A filled dot means you saved an entry."
+        >
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
             <LocalFireDepartmentOutlinedIcon
               fontSize="small"

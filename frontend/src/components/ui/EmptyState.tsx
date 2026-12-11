@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { Box, Typography } from '@mui/material';
 
+import { tokens } from '../../theme';
+
 export type EmptyStateProps = {
   /** Icon element, e.g. from @mui/icons-material. */
   icon: ReactNode;
@@ -29,7 +31,27 @@ export default function EmptyState({
         px: 2,
       }}
     >
-      <Box sx={{ color: 'primary.main', mb: 1.5, lineHeight: 0 }}>{icon}</Box>
+      <Box
+        aria-hidden
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          width: 64,
+          height: 64,
+          mb: 2,
+          borderRadius: '50%',
+          color: 'primary.main',
+          lineHeight: 0,
+          bgcolor: tokens.colors.primaryLight,
+          border: `1px solid ${tokens.colors.border}`,
+          boxShadow: 'inset 0 1px 0 ' + tokens.colors.cardHighlight,
+          backgroundImage: tokens.texture.dots,
+          backgroundSize: tokens.texture.size,
+        }}
+      >
+        {icon}
+      </Box>
       <Typography variant="h2" component="p">
         {headline}
       </Typography>

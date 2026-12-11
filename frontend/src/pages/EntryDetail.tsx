@@ -91,7 +91,7 @@ export default function EntryDetail() {
         <Typography variant="caption" color="text.secondary">
           {fullDate.format(date)}
         </Typography>
-        <PageTitle title={longDate.format(date)} />
+        <PageTitle kicker="One day" title={longDate.format(date)} />
       </Box>
 
       <SurfaceCard title="Your score" subtitle="One number for this day.">

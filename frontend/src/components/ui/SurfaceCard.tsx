@@ -1,22 +1,27 @@
 import type { ReactNode } from 'react';
 import { Box, Card, CardContent, Typography } from '@mui/material';
 
+import Kicker from './Kicker';
+
 export type SurfaceCardProps = {
   title?: string;
   subtitle?: string;
+  /** Small uppercase line above the title. */
+  kicker?: string;
   children?: ReactNode;
   /** Optional action on the right of the title row. */
   action?: ReactNode;
 };
 
-/** Paper card: 12px radius, 1px border, 1px soft shadow. */
+/** Paper card: 12px radius, layered soft shadow, fine dot texture. */
 export default function SurfaceCard({
   title,
   subtitle,
+  kicker,
   children,
   action,
 }: SurfaceCardProps) {
-  const hasHeader = Boolean(title || subtitle || action);
+  const hasHeader = Boolean(kicker || title || subtitle || action);
 
   return (
     <Card>
@@ -32,6 +37,11 @@ export default function SurfaceCard({
             }}
           >
             <Box sx={{ minWidth: 0 }}>
+              {kicker ? (
+                <Box sx={{ mb: 0.5 }}>
+                  <Kicker>{kicker}</Kicker>
+                </Box>
+              ) : null}
               {title ? (
                 <Typography variant="h2" component="h2">
                   {title}

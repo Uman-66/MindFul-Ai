@@ -1,5 +1,7 @@
 import { Box, Button, Skeleton, Typography } from '@mui/material';
 
+import { softPanelSx } from '../ui/panel';
+
 /** Placeholder shown while the welcome screen reads saved consent. */
 export function WelcomeLoading() {
   return (
@@ -7,12 +9,20 @@ export function WelcomeLoading() {
       <Typography variant="body1" color="text.secondary" sx={{ mb: 3 }}>
         Loading…
       </Typography>
-      <Skeleton variant="text" sx={{ fontSize: 28, width: '80%' }} />
-      <Skeleton variant="text" sx={{ fontSize: 16, width: '100%' }} />
-      <Skeleton variant="text" sx={{ fontSize: 16, width: '60%', mb: 3 }} />
-      <Skeleton variant="rounded" height={88} sx={{ mb: 2 }} />
-      <Skeleton variant="rounded" height={88} sx={{ mb: 2 }} />
-      <Skeleton variant="rounded" height={88} />
+      <Box sx={softPanelSx}>
+        <Skeleton variant="text" sx={{ fontSize: 28, width: '80%' }} />
+        <Skeleton variant="text" sx={{ fontSize: 16, width: '100%' }} />
+        <Skeleton variant="text" sx={{ fontSize: 16, width: '60%' }} />
+      </Box>
+      <Box sx={softPanelSx}>
+        <Skeleton variant="rounded" height={72} />
+      </Box>
+      <Box sx={softPanelSx}>
+        <Skeleton variant="rounded" height={72} />
+      </Box>
+      <Box sx={{ ...softPanelSx, mb: 0 }}>
+        <Skeleton variant="rounded" height={72} />
+      </Box>
     </Box>
   );
 }

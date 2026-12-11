@@ -40,7 +40,7 @@ export default function RecentEntries({ items }: RecentEntriesProps) {
               px: 1,
               borderRadius: `${tokens.radii.control}px`,
               color: 'text.primary',
-              borderTop: index === 0 ? 'none' : `1px solid ${tokens.colors.border}`,
+              borderTop: index === 0 ? 'none' : `1px solid ${tokens.colors.dividerSoft}`,
               transition: `background-color ${tokens.motion.fast} ease-out, transform ${tokens.motion.fast} ease-out`,
               '&:hover': {
                 bgcolor: tokens.colors.primaryLight,

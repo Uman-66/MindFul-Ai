@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { Box, Typography, useTheme } from '@mui/material';
 
@@ -68,6 +68,7 @@ function curvePath(coords: Array<{ x: number; y: number }>): string {
  */
 export default function TrendChart({ points, label }: TrendChartProps) {
   const [active, setActive] = useState<number | null>(null);
+  const fadeId = useId().replace(/:/g, '');
   const theme = useTheme();
   const reduced = usePrefersReducedMotion();
 
@@ -172,6 +173,12 @@ export default function TrendChart({ points, label }: TrendChartProps) {
             aria-label={summary}
             sx={{ display: 'block', width: '100%', height: '100%' }}
           >
+            <defs>
+              <linearGradient id={fadeId} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor={areaColour} stopOpacity={0.34} />
+                <stop offset="100%" stopColor={areaColour} stopOpacity={0} />
+              </linearGradient>
+            </defs>
             {GRID_VALUES.map((value) => (
               <line
                 key={value}
@@ -193,7 +200,7 @@ export default function TrendChart({ points, label }: TrendChartProps) {
                   : { animation: `mp-reveal 700ms ${tokens.motion.easeOut} 60ms both` }
               }
             >
-              <path d={area} fill={areaColour} fillOpacity={0.16} stroke="none" />
+              <path d={area} fill={`url(#${fadeId})`} stroke="none" />
               <path
                 d={line}
                 fill="none"

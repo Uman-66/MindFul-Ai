@@ -59,7 +59,9 @@ export default function AppShell({ children }: AppShellProps) {
         elevation={0}
         color="transparent"
         sx={{
-          bgcolor: tokens.colors.surface,
+          bgcolor: tokens.colors.glass,
+          backdropFilter: 'blur(12px)',
+          WebkitBackdropFilter: 'blur(12px)',
           borderBottom: `1px solid ${tokens.colors.border}`,
         }}
       >
@@ -108,13 +110,15 @@ export default function AppShell({ children }: AppShellProps) {
                     fontSize: 14,
                     fontWeight: 500,
                     color: 'text.secondary',
+                    px: 1.5,
                     py: 0.5,
-                    borderBottom: '2px solid transparent',
-                    transition: `color ${tokens.motion.fast} ease-out, border-color ${tokens.motion.fast} ease-out`,
-                    '&:hover': { color: 'text.primary' },
+                    borderRadius: tokens.radii.pill,
+                    transition: `color ${tokens.motion.fast} ease-out, background-color ${tokens.motion.fast} ease-out`,
+                    '&:hover': { color: 'text.primary', bgcolor: tokens.colors.primaryLight },
                     '&.active': {
-                      color: 'primary.main',
-                      borderBottomColor: 'primary.main',
+                      color: 'primarySoftText',
+                      bgcolor: tokens.colors.primaryLight,
+                      boxShadow: 'inset 0 1px 0 ' + tokens.colors.cardHighlight,
                     },
                     ...focusRingSx,
                   }}
@@ -210,7 +214,9 @@ export default function AppShell({ children }: AppShellProps) {
           left: 0,
           right: 0,
           zIndex: (theme) => theme.zIndex.appBar,
-          bgcolor: tokens.colors.surface,
+          bgcolor: tokens.colors.glass,
+          backdropFilter: 'blur(12px)',
+          WebkitBackdropFilter: 'blur(12px)',
           borderTop: `1px solid ${tokens.colors.border}`,
         }}
       >
@@ -232,9 +238,11 @@ export default function AppShell({ children }: AppShellProps) {
                   px: 2,
                   py: 0.5,
                   textDecoration: 'none',
-                  color: active ? 'primary.main' : 'text.secondary',
+                  color: active ? 'primarySoftText' : 'text.secondary',
                   fontSize: 12,
-                  transition: `color ${tokens.motion.fast} ease-out`,
+                  borderRadius: tokens.radii.pill,
+                  bgcolor: active ? tokens.colors.primaryLight : 'transparent',
+                  transition: `color ${tokens.motion.fast} ease-out, background-color ${tokens.motion.fast} ease-out`,
                   ...focusRingSx,
                 }}
               >

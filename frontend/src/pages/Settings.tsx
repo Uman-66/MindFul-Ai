@@ -114,9 +114,13 @@ export default function Settings() {
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, ...staggerChildrenSx }}>
-      <PageTitle title="Settings" subtitle="Your profile, consent and saved data." />
+      <PageTitle
+        kicker="Account"
+        title="Settings"
+        subtitle="Your profile, consent and saved data."
+      />
 
-      <SurfaceCard title="Profile" subtitle="The account on this device.">
+      <SurfaceCard kicker="Person" title="Profile" subtitle="The account on this device.">
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
           <Avatar
             aria-hidden
@@ -146,6 +150,7 @@ export default function Settings() {
       </SurfaceCard>
 
       <SurfaceCard
+        kicker="Display"
         title="Appearance"
         subtitle="The app follows your system until you pick a mode."
       >
@@ -175,7 +180,7 @@ export default function Settings() {
         </Box>
       </SurfaceCard>
 
-      <SurfaceCard title="What you share" subtitle="You can change this at any time.">
+      <SurfaceCard kicker="Consent" title="What you share" subtitle="You can change this at any time.">
         <Box sx={listSx}>
           <SettingRow
             icon={<MicNoneIcon fontSize="small" />}
@@ -228,7 +233,7 @@ export default function Settings() {
         </Box>
       </SurfaceCard>
 
-      <SurfaceCard title="Your data" subtitle="Saved in this browser.">
+      <SurfaceCard kicker="Storage" title="Your data" subtitle="Saved in this browser.">
         <Box sx={listSx}>
           {entries.length > 0 ? (
             <SettingRow
@@ -319,7 +324,7 @@ export default function Settings() {
         ) : null}
       </SurfaceCard>
 
-      <SurfaceCard title="About">
+      <SurfaceCard kicker="Info" title="About">
         <Box sx={listSx}>
           <SettingRow
             icon={<InfoIcon fontSize="small" />}

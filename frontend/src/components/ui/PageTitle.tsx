@@ -1,15 +1,19 @@
 import type { ReactNode } from 'react';
 import { Box, Typography } from '@mui/material';
 
+import Kicker from './Kicker';
+
 export type PageTitleProps = {
   title: string;
   subtitle?: string;
+  /** Small uppercase line above the title. */
+  kicker?: string;
   /** Optional action on the right, e.g. a button. */
   action?: ReactNode;
 };
 
-/** Page heading: 28/700 title, optional subtitle, optional action. */
-export default function PageTitle({ title, subtitle, action }: PageTitleProps) {
+/** Page heading: optional kicker, 28/700 title, optional subtitle and action. */
+export default function PageTitle({ kicker, title, subtitle, action }: PageTitleProps) {
   return (
     <Box
       sx={{
@@ -21,6 +25,11 @@ export default function PageTitle({ title, subtitle, action }: PageTitleProps) {
       }}
     >
       <Box sx={{ minWidth: 0 }}>
+        {kicker ? (
+          <Box sx={{ mb: 0.5 }}>
+            <Kicker>{kicker}</Kicker>
+          </Box>
+        ) : null}
         <Typography variant="h1" component="h1">
           {title}
         </Typography>

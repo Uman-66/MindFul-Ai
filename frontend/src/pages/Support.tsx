@@ -39,7 +39,7 @@ const PEOPLE = [
 export default function Support() {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, ...staggerChildrenSx }}>
-      <PageTitle title="Support" subtitle="Small steps that may help." />
+      <PageTitle kicker="Help" title="Support" subtitle="Small steps that may help." />
 
       <Typography variant="body1" color="text.secondary">
         You do not have to fix everything today. Pick one small thing.
@@ -133,7 +133,7 @@ export default function Support() {
         </Box>
       </Box>
 
-      <SurfaceCard title="Not urgent but not fine">
+      <SurfaceCard kicker="If today is heavy" title="Not urgent but not fine">
         <Typography variant="body1" color="text.secondary" sx={{ mb: 1.5 }}>
           You do not need a crisis to ask for help. If today is heavy, the next page has
           helplines and three steps.

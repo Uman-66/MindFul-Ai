@@ -16,8 +16,30 @@ export default function ScoreSummary({ value, delta, caption }: ScoreSummaryProp
   const colour = delta?.tone === 'warn' ? tokens.colors.warning : tokens.colors.success;
 
   return (
-    <Box sx={{ display: 'flex', alignItems: 'flex-end', gap: 2, flexWrap: 'wrap' }}>
-      <Box sx={{ display: 'flex', alignItems: 'baseline', gap: 1 }}>
+    <Box
+      sx={{
+        position: 'relative',
+        display: 'flex',
+        alignItems: 'flex-end',
+        gap: 2,
+        flexWrap: 'wrap',
+      }}
+    >
+      {/* Soft ring behind the number. */}
+      <Box
+        aria-hidden
+        sx={{
+          position: 'absolute',
+          left: { xs: -32, md: -40 },
+          top: { xs: -32, md: -40 },
+          width: 200,
+          height: 200,
+          borderRadius: '50%',
+          pointerEvents: 'none',
+          background: `radial-gradient(circle, ${tokens.colors.primaryLight} 0%, transparent 68%)`,
+        }}
+      />
+      <Box sx={{ position: 'relative', display: 'flex', alignItems: 'baseline', gap: 1 }}>
         <Typography
           component="p"
           sx={{ fontSize: { xs: 56, md: 64 }, fontWeight: 700, lineHeight: 1 }}
@@ -29,7 +51,7 @@ export default function ScoreSummary({ value, delta, caption }: ScoreSummaryProp
         </Typography>
       </Box>
 
-      <Box sx={{ pb: 1 }}>
+      <Box sx={{ position: 'relative', pb: 1 }}>
         {delta ? (
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
             <Box

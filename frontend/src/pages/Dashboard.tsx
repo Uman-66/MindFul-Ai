@@ -54,7 +54,7 @@ export default function Dashboard() {
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, ...staggerChildrenSx }}>
-      <PageTitle title="Dashboard" subtitle="Your saved days, side by side." />
+      <PageTitle kicker="Your days" title="Dashboard" subtitle="Your saved days, side by side." />
 
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
         <RangeSwitch value={range} onChange={setRange} />
@@ -63,6 +63,7 @@ export default function Dashboard() {
       {latest ? (
         <>
           <SurfaceCard
+            kicker="Latest day"
             title="Your score"
             subtitle={`Latest saved day, ${longDate.format(parseIso(latest.date))}`}
           >
@@ -81,6 +82,7 @@ export default function Dashboard() {
           </SurfaceCard>
 
           <SurfaceCard
+            kicker="Line"
             title={`Your score, ${range} days`}
             subtitle={spanLabel}
             action={
@@ -95,11 +97,16 @@ export default function Dashboard() {
             </Box>
           </SurfaceCard>
 
-          <SurfaceCard title="Direction" subtitle="Where the last few days point.">
+          <SurfaceCard
+            kicker="Last four days"
+            title="Direction"
+            subtitle="Where the last few days point."
+          >
             <TrajectoryCard data={direction} />
           </SurfaceCard>
 
           <SurfaceCard
+            kicker="Breakdown"
             title="What shaped your score"
             subtitle="Share of each part, across the days you see."
           >
@@ -109,7 +116,7 @@ export default function Dashboard() {
             </Box>
           </SurfaceCard>
 
-          <SurfaceCard title="Recent entries" subtitle="Your newest days first.">
+          <SurfaceCard kicker="History" title="Recent entries" subtitle="Your newest days first.">
             <RecentEntries items={recent} />
             <Box sx={{ mt: 2, display: 'flex', flexDirection: 'column', gap: 0.5 }}>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap' }}>
