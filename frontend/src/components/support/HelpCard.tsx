@@ -70,7 +70,8 @@ export function HelpCard({ title, summary, icon, children }: HelpCardProps) {
             flexShrink: 0,
             lineHeight: 0,
             color: 'text.secondary',
-            transition: `transform ${tokens.motion.fast} ease-out`,
+            transition: `transform ${tokens.motion.fast} ${tokens.motion.enter}`,
+            '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
             transform: open ? 'rotate(180deg)' : 'none',
           }}
         >
@@ -86,7 +87,8 @@ export function HelpCard({ title, summary, icon, children }: HelpCardProps) {
             pb: 2,
             pt: 2,
             borderTop: `1px solid ${tokens.colors.border}`,
-            animation: 'mp-fade 180ms ease-out both',
+            animation: `mp-fade ${tokens.motion.base} ${tokens.motion.enter} both`,
+            '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
           }}
         >
           {children}

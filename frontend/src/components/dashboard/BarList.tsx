@@ -1,5 +1,6 @@
 import { Box, Typography } from '@mui/material';
 
+import { motion } from '../../motion';
 import { tokens } from '../../theme';
 import type { BarItem } from './helpers';
 
@@ -25,7 +26,8 @@ export default function BarList({ items, emptyLine }: BarListProps) {
       sx={{ listStyle: 'none', m: 0, p: 0, display: 'flex', flexDirection: 'column', gap: 2 }}
     >
       {items.map((item, index) => (
-        <Box component="li" key={item.key}>
+        // Keyed by value too, so a new range grows the bars again, once.
+        <Box component="li" key={`${item.key}-${item.percent}`}>
           <Box
             sx={{
               display: 'flex',
@@ -50,7 +52,6 @@ export default function BarList({ items, emptyLine }: BarListProps) {
               borderRadius: tokens.radii.pill,
               bgcolor: tokens.colors.surfaceElevated,
               border: `1px solid ${tokens.colors.border}`,
-              boxShadow: `inset 0 1px 2px ${tokens.colors.border}`,
               overflow: 'hidden',
             }}
           >
@@ -64,8 +65,9 @@ export default function BarList({ items, emptyLine }: BarListProps) {
                 backgroundImage:
                   'linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0))',
                 transformOrigin: 'left center',
-                animation: 'mp-bar 520ms cubic-bezier(0.2, 0, 0, 1) both',
-                animationDelay: `${Math.min(index * 60, 300)}ms`,
+                animation: `mp-bar ${motion.duration.slow + 120}ms ${motion.easing.enter} both`,
+                animationDelay: `${Math.min(index * motion.barStagger, 240)}ms`,
+                '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
               }}
             />
           </Box>

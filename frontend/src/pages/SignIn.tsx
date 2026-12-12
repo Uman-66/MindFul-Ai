@@ -1,9 +1,18 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Box, Button, Link as MuiLink, TextField, Typography } from '@mui/material';
+import {
+  Box,
+  Button,
+  CircularProgress,
+  Link as MuiLink,
+  TextField,
+  Typography,
+} from '@mui/material';
 
+import { noticeSx } from '../components/motion/styles';
 import { signIn } from '../lib/auth';
+import { motion } from '../motion';
 import { tokens } from '../theme';
 
 type Errors = {
@@ -18,7 +27,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 function FieldError({ message }: { message?: string }) {
   if (!message) return null;
   return (
-    <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 0.75, mt: 0.75 }}>
+    <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 0.75, mt: 0.75, ...noticeSx }}>
       <Box
         aria-hidden
         sx={{
@@ -164,6 +173,9 @@ export default function SignIn() {
             display: 'flex',
             flexDirection: 'column',
             gap: 2,
+            // The card settles in once when the page opens.
+            animation: `mp-enter-y ${motion.duration.slow}ms ${motion.easing.enter} 60ms both`,
+            '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
           }}
         >
           <Box>
@@ -208,9 +220,15 @@ export default function SignIn() {
           </Box>
 
           {errors.form ? (
-            <Typography variant="caption" component="p" color="text.secondary" role="alert">
-              {errors.form}
-            </Typography>
+            <Typography
+            variant="caption"
+            component="p"
+            color="text.secondary"
+            role="alert"
+            sx={noticeSx}
+          >
+            {errors.form}
+          </Typography>
           ) : null}
 
           <Button
@@ -219,6 +237,11 @@ export default function SignIn() {
             size="large"
             fullWidth
             disabled={submitting}
+            startIcon={
+              submitting ? (
+                <CircularProgress size={16} color="inherit" thickness={5} />
+              ) : undefined
+            }
           >
             {submitting ? 'Signing in…' : 'Sign in'}
           </Button>
@@ -234,7 +257,13 @@ export default function SignIn() {
           </Button>
 
           {linkSent ? (
-            <Typography variant="caption" component="p" color="text.secondary" role="status">
+            <Typography
+              variant="caption"
+              component="p"
+              color="text.secondary"
+              role="status"
+              sx={noticeSx}
+            >
               A sign-in link would go to {email.trim()}. Email links are not
               connected yet, so use your password to continue.
             </Typography>

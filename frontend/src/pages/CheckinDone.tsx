@@ -40,7 +40,16 @@ export default function CheckinDone() {
         py: { xs: 2, md: 4 },
       }}
     >
-      <Box aria-hidden sx={{ color: tokens.colors.success, lineHeight: 0, mb: 2 }}>
+      <Box
+        aria-hidden
+        sx={{
+          color: tokens.colors.success,
+          lineHeight: 0,
+          mb: 2,
+          animation: `mp-settle ${tokens.motion.slow} ${tokens.motion.enter} both`,
+          '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
+        }}
+      >
         <CheckCircleOutlinedIcon sx={{ fontSize: 56 }} />
       </Box>
 
@@ -61,7 +70,11 @@ export default function CheckinDone() {
         }}
       >
         {analyzing ? (
-          <Box role="status" aria-live="polite" sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+          <Box
+            role="status"
+            aria-live="polite"
+            sx={{ display: 'flex', alignItems: 'center', gap: 1, animation: `mp-fade ${tokens.motion.base} ease-out both` }}
+          >
             <CircularProgress size={14} sx={{ color: tokens.colors.accent }} />
             <Typography variant="caption" color="text.secondary">
               Analyzing voice… {voiceSeconds} s

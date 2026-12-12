@@ -1,5 +1,6 @@
 import { Box, Typography } from '@mui/material';
 
+import useCountUp from '../motion/useCountUp';
 import { tokens } from '../../theme';
 import type { Delta } from './helpers';
 
@@ -14,6 +15,7 @@ export type ScoreSummaryProps = {
 /** The big number that carries the page. */
 export default function ScoreSummary({ value, delta, caption }: ScoreSummaryProps) {
   const colour = delta?.tone === 'warn' ? tokens.colors.warning : tokens.colors.success;
+  const shown = useCountUp(value);
 
   return (
     <Box
@@ -44,7 +46,7 @@ export default function ScoreSummary({ value, delta, caption }: ScoreSummaryProp
           component="p"
           sx={{ fontSize: { xs: 56, md: 64 }, fontWeight: 700, lineHeight: 1 }}
         >
-          {value}
+          {shown}
         </Typography>
         <Typography variant="body1" color="text.secondary">
           out of 100

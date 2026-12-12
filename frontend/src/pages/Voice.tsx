@@ -19,6 +19,8 @@ import PageTitle from '../components/ui/PageTitle';
 import SurfaceCard from '../components/ui/SurfaceCard';
 import SafetyNote from '../components/checkin/SafetyNote';
 import StepProgress from '../components/checkin/StepProgress';
+import { motion } from '../motion';
+import { pageStackSx } from '../components/motion/styles';
 import { readDraft, writeDraft } from '../components/checkin/draft';
 import { hasSafetyConcern } from '../lib/safety';
 import { tokens } from '../theme';
@@ -269,7 +271,7 @@ export default function Voice() {
 
   if (consent === 'missing') {
     return (
-      <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+      <Box sx={{ ...pageStackSx }}>
         <PageTitle
           title="Voice note"
           subtitle="Say how you feel. 30 seconds is enough."
@@ -305,7 +307,7 @@ export default function Voice() {
   const showSafety = hasSafetyConcern(transcript) && !safetyHidden;
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+    <Box sx={{ ...pageStackSx }}>
       <PageTitle
         title="Voice note"
         subtitle="Say how you feel. 30 seconds is enough."
@@ -349,7 +351,7 @@ export default function Voice() {
                   bgcolor: recording
                     ? tokens.colors.accent
                     : tokens.colors.accentLight,
-                  transition: recording ? 'none' : 'height 200ms ease-out',
+                  transition: recording ? 'none' : `height ${tokens.motion.base} ease-out`,
                 }}
               />
             ))}
@@ -374,6 +376,9 @@ export default function Voice() {
                     height: 108,
                     borderRadius: '50%',
                     bgcolor: tokens.colors.accentLight,
+                    // A slow breath while the mic is open. Still when it is not.
+                    animation: `mp-breathe ${motion.breathe}ms ease-in-out infinite`,
+                    '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
                   }}
                 />
               ) : null}
@@ -392,6 +397,11 @@ export default function Voice() {
                   '&:focus-visible': {
                     outline: `2px solid ${tokens.colors.focusRing}`,
                     outlineOffset: 4,
+                  },
+                  transition: `transform ${tokens.motion.fast} ${tokens.motion.enter}`,
+                  '&:active': { transform: 'scale(0.995)' },
+                  '@media (prefers-reduced-motion: reduce)': {
+                    '&:active': { transform: 'none' },
                   },
                 }}
               >

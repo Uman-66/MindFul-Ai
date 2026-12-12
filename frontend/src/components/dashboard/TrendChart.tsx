@@ -3,6 +3,7 @@ import type { PointerEvent as ReactPointerEvent } from 'react';
 import { Box, Typography, useTheme } from '@mui/material';
 
 import usePrefersReducedMotion from '../motion/usePrefersReducedMotion';
+import { motion } from '../../motion';
 import { tokens } from '../../theme';
 import type { TrendPoint } from '../../types';
 import { parseIso, shortDate } from './helpers';
@@ -18,16 +19,21 @@ const GRID_VALUES = [0, 25, 50, 75, 100];
 const Y_AXIS_WIDTH = 26;
 const PLOT_HEIGHT = { xs: 160, md: 220 };
 
+// The screen-reader table. It must never widen the page, so its box is
+// clamped and its contents cannot affect layout.
 const hidden = {
   position: 'absolute',
+  top: 0,
+  left: 0,
   width: 1,
   height: 1,
   padding: 0,
   margin: '-1px',
   overflow: 'hidden',
-  clip: 'rect(0 0 0 0)',
+  clipPath: 'inset(50%)',
   whiteSpace: 'nowrap',
   border: 0,
+  contain: 'strict',
 } as const;
 
 function clamp(value: number) {
@@ -197,7 +203,7 @@ export default function TrendChart({ points, label }: TrendChartProps) {
               style={
                 reduced
                   ? undefined
-                  : { animation: `mp-reveal 700ms ${tokens.motion.easeOut} 60ms both` }
+                  : { animation: `mp-reveal ${motion.draw}ms ${tokens.motion.enter} 60ms both` }
               }
             >
               <path d={area} fill={`url(#${fadeId})`} stroke="none" />
@@ -233,7 +239,9 @@ export default function TrendChart({ points, label }: TrendChartProps) {
                   transition: `background-color ${tokens.motion.fast} ease-out`,
                   ...(reduced
                     ? {}
-                    : { animation: 'mp-fade 240ms ease-out 520ms both' }),
+                    : {
+                        animation: `mp-fade ${tokens.motion.base} ${tokens.motion.enter} 520ms both`,
+                      }),
                 }}
               />
             );
@@ -293,7 +301,7 @@ export default function TrendChart({ points, label }: TrendChartProps) {
                 py: 0.5,
                 whiteSpace: 'nowrap',
                 zIndex: 1,
-                animation: 'mp-fade 120ms ease-out both',
+                animation: `mp-fade ${tokens.motion.fast} ${tokens.motion.enter} both`,
               }}
             >
               <Typography variant="caption" component="span" sx={{ display: 'block' }}>

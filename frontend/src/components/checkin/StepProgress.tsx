@@ -35,7 +35,7 @@ export default function StepProgress({ step }: StepProgressProps) {
             width: `${percent}%`,
             borderRadius: tokens.radii.pill,
             bgcolor: tokens.colors.primary,
-            transition: `width 260ms ${tokens.motion.easeOut}`,
+            transition: `width ${tokens.motion.slow} ${tokens.motion.enter}`,
             '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
           }}
         />

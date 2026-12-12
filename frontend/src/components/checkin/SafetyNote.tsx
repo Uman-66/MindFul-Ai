@@ -24,7 +24,8 @@ export default function SafetyNote({ onDismiss }: SafetyNoteProps) {
         boxShadow: tokens.shadows.card,
         backgroundImage: tokens.texture.dots,
         backgroundSize: tokens.texture.size,
-        animation: 'mp-fade 200ms ease-out both',
+        animation: `mp-notice ${tokens.motion.base} ${tokens.motion.enter} both`,
+        '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
       }}
     >
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 0.5 }}>

@@ -1,28 +1,62 @@
+import { motion } from '../../motion';
 import { tokens } from '../../theme';
 
-/** Enter animation shared by cards and rows. */
-export const RISE = 'mp-rise 200ms cubic-bezier(0.2, 0, 0, 1) both';
-export const FADE = 'mp-fade 300ms ease-out both';
+/** Enter animation shared by cards and rows: fade and rise. */
+export const RISE = `mp-enter-y ${tokens.motion.base} ${tokens.motion.enter} both`;
+export const FADE = `mp-fade ${tokens.motion.base} ${tokens.motion.enter} both`;
+export const LEAVE = `mp-leave ${tokens.motion.fast} ${tokens.motion.leave} both`;
 
 /**
  * Staggered rise for the nth item in a list.
- * Step 40ms, capped so a long list never crawls.
+ * 40ms apart, capped at four items so a long list never crawls.
  */
-export function riseSx(index = 0, step = 40, max = 240) {
+export function riseSx(
+  index = 0,
+  step = motion.stagger.step,
+  max = motion.stagger.max * motion.stagger.step,
+) {
   return {
     animation: RISE,
     animationDelay: `${Math.min(index * step, max)}ms`,
   } as const;
 }
 
-/** A soft lift, only for cards and rows the user can open. */
+/**
+ * Rise each direct child, 40ms apart, at four items at most.
+ * Opacity only, so the page wrapper keeps the movement.
+ */
+export const staggerChildrenSx = {
+  '& > *': { animation: FADE },
+  '& > *:nth-of-type(1)': { animationDelay: '0ms' },
+  '& > *:nth-of-type(2)': { animationDelay: `${motion.stagger.step}ms` },
+  '& > *:nth-of-type(3)': { animationDelay: `${motion.stagger.step * 2}ms` },
+  '& > *:nth-of-type(n+4)': { animationDelay: `${motion.stagger.step * 3}ms` },
+} as const;
+
+/** The page stack: 24px between blocks, on every page. */
+export const pageStackSx = {
+  display: 'flex',
+  flexDirection: 'column',
+  gap: `${tokens.layout.pageGap}px`,
+} as const;
+
+/**
+ * A gentle lift for anything the person can hover: 2px, a warmer border
+ * and the one hover elevation.
+ */
 export const liftSx = {
-  transition: `transform ${tokens.motion.fast} ease-out, box-shadow ${tokens.motion.fast} ease-out, background-color ${tokens.motion.fast} ease-out`,
+  transition: [
+    `transform ${tokens.motion.fast} ${tokens.motion.enter}`,
+    `box-shadow ${tokens.motion.fast} ${tokens.motion.enter}`,
+    `border-color ${tokens.motion.fast} ${tokens.motion.enter}`,
+    `background-color ${tokens.motion.fast} ${tokens.motion.enter}`,
+  ].join(', '),
   '&:hover': {
-    transform: 'translateY(-1px)',
+    transform: `translateY(-${motion.distance.hoverLift}px)`,
     boxShadow: tokens.shadows.lift,
+    borderColor: `color-mix(in srgb, ${tokens.colors.primary} 32%, ${tokens.colors.border})`,
   },
-  '&:active': { transform: 'translateY(0)' },
+  '&:active': { transform: 'none' },
   '@media (prefers-reduced-motion: reduce)': {
     transition: 'none',
     '&:hover': { transform: 'none' },
@@ -30,19 +64,18 @@ export const liftSx = {
   },
 } as const;
 
-/**
- * Rise each direct child, 40ms apart, capped at 240ms.
- * Use on a container whose children have no hover transform of their own.
- */
-export const staggerChildrenSx = {
-  '& > *': { animation: RISE },
-  '& > *:nth-of-type(1)': { animationDelay: '0ms' },
-  '& > *:nth-of-type(2)': { animationDelay: '40ms' },
-  '& > *:nth-of-type(3)': { animationDelay: '80ms' },
-  '& > *:nth-of-type(4)': { animationDelay: '120ms' },
-  '& > *:nth-of-type(5)': { animationDelay: '160ms' },
-  '& > *:nth-of-type(6)': { animationDelay: '200ms' },
-  '& > *:nth-of-type(n+7)': { animationDelay: '240ms' },
+/** Primary buttons and toggles only: a soft press. */
+export const pressSx = {
+  '&:active:not(.Mui-disabled)': { transform: 'scale(0.995)' },
+  '@media (prefers-reduced-motion: reduce)': {
+    '&:active:not(.Mui-disabled)': { transform: 'none' },
+  },
+} as const;
+
+/** Inline notices: down 6px and in, then the same way out. */
+export const noticeSx = {
+  animation: `mp-notice ${tokens.motion.base} ${tokens.motion.enter} both`,
+  '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
 } as const;
 
 /** Visible keyboard ring for links that are not MUI buttons. */

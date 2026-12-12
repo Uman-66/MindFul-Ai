@@ -1,4 +1,6 @@
 import { Box, Typography } from '@mui/material';
+
+import { motion } from '../../motion';
 import ArrowUpwardRoundedIcon from '@mui/icons-material/ArrowUpwardRounded';
 import ArrowDownwardRoundedIcon from '@mui/icons-material/ArrowDownwardRounded';
 import RemoveIcon from '@mui/icons-material/Remove';
@@ -49,6 +51,9 @@ export default function TrajectoryCard({ data }: TrajectoryCardProps) {
           bgcolor: tokens.colors.background,
           color: colour,
           lineHeight: 0,
+          // The arrow settles after the score has counted up.
+          animation: `mp-settle ${motion.duration.base}ms ${motion.easing.enter} ${motion.countUp}ms both`,
+          '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
         }}
       >
         <Icon fontSize="small" />
