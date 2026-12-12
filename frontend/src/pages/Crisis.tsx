@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Box, Button, Card, Link as MuiLink, Typography } from '@mui/material';
 import PhoneIcon from '@mui/icons-material/Phone';
 
+import { pageStackSx } from '../components/motion/styles';
 import { tokens } from '../theme';
 
 type Helpline = {
@@ -58,16 +59,20 @@ const focusLink = {
 /** The calm, fast page for a bad moment. */
 export default function Crisis() {
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, maxWidth: 640 }}>
+    <Box sx={{ ...pageStackSx, maxWidth: 640 }}>
       <Box>
         <Typography
           variant="h1"
           component="h1"
-          sx={{ fontSize: { xs: 32, md: 36 }, lineHeight: 1.3 }}
+          sx={{ fontSize: { xs: 28, md: 32 }, lineHeight: 1.25 }}
         >
           You are not alone.
         </Typography>
-        <Typography variant="body1" color="text.secondary" sx={{ mt: 1 }}>
+        <Typography
+          variant="body1"
+          color="text.secondary"
+          sx={{ mt: 1, maxWidth: tokens.layout.measure }}
+        >
           This moment feels heavy. It will pass, and help is close by.
         </Typography>
       </Box>
@@ -106,6 +111,7 @@ export default function Crisis() {
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: 0.5,
+                        minHeight: 44,
                         fontWeight: 600,
                         color: 'primary.main',
                         py: 0.5,
@@ -203,6 +209,9 @@ export default function Crisis() {
         underline="none"
         sx={{
           alignSelf: 'flex-start',
+          display: 'inline-flex',
+          alignItems: 'center',
+          minHeight: 44,
           color: 'text.secondary',
           fontSize: 14,
           fontWeight: 500,

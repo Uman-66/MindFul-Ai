@@ -8,6 +8,7 @@ import SafetyNote from '../components/checkin/SafetyNote';
 import StepProgress from '../components/checkin/StepProgress';
 import { readDraft, writeDraft } from '../components/checkin/draft';
 import { hasSafetyConcern } from '../lib/safety';
+import { noticeSx, pageStackSx } from '../components/motion/styles';
 
 const MAX_CHARS = 2000;
 const SAVE_DELAY_MS = 600;
@@ -83,7 +84,7 @@ export default function Journal() {
   }
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+    <Box sx={{ ...pageStackSx }}>
       <PageTitle
         title="How was your day?"
         subtitle="Write a few lines about today. About 50 words is enough."
@@ -132,12 +133,13 @@ export default function Journal() {
         </Box>
 
         <Typography
+          key={saveState}
           variant="caption"
           component="p"
           color="text.secondary"
           role="status"
           aria-live="polite"
-          sx={{ mt: 2 }}
+          sx={{ mt: 2, ...noticeSx }}
         >
           {saveState === 'failed'
             ? 'This browser blocked the draft. Your words will not be kept.'

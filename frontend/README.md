@@ -112,8 +112,8 @@ off-black, never pure black, and the text is never pure white.
 
 Inter, loaded from `@fontsource/inter`, weights 400, 500, 600 and 700.
 
-- `h1` 28px / 700
-- `h2` 20px / 600
+- `h1` 28px / 700, line height 1.25
+- `h2` 20px / 600, line height 1.3
 - `body1` 16px / 400, line height 1.5
 - `subtitle2` 14px / 500
 - `caption` 12px / 400
@@ -122,11 +122,19 @@ Inter, loaded from `@fontsource/inter`, weights 400, 500, 600 and 700.
 
 ### Space and shape
 
-- Spacing steps are 8px: `theme.spacing(1)` is 8px.
-- Card padding is 24px, page padding 16px on mobile and 32px on desktop.
+One scale, in `tokens.space`: **4, 8, 12, 16, 24, 32, 48**. Use the step that
+fits; do not write a number that is not on the scale.
+
+- Page gaps: 24px between blocks (`pageStackSx` in `motion/styles.ts`).
+- Card padding: 24px. Title to content inside a card: 16px.
+- Page padding: 16px on mobile, 32px on desktop. Container max width 1100px.
 - Radii: card 12px, control 8px, pill 999px.
-- Cards carry two shadows, a 1px inner top highlight, and a dot grid at 5 to 7%
-  in a warm neutral.
+- Touch targets are at least 44px on every control.
+- Long text is capped at 66 characters a line (`tokens.layout.measure`).
+- Depth is one elevation per mode, plus one hover elevation:
+  `tokens.shadows.card` and `tokens.shadows.lift`. Cards also carry a 1px inner
+  top highlight and a dot grid at 5 to 7% in a warm neutral. Do not add a
+  shadow of your own.
 
 ### Light and dark
 
@@ -150,12 +158,31 @@ Local keys:
 
 ### Motion
 
-- Page change: 220ms fade with a 10px rise and a breath of scale.
-- Cards in a list: 40ms apart, capped at 240ms.
-- Nav pill: 240ms glide. Step bar: 260ms fill.
-- Primary buttons: a soft press to 0.985.
-- Buttons and switches: 120ms colour and transform.
-- The chart line draws in once, the bars grow once.
+All timing, easing and distance lives in **`src/motion.ts`**. A page must not
+write its own numbers; read them from there (or from `tokens.motion`, which is
+built from the same values).
+
+| Name | Value | Used for |
+| --- | --- | --- |
+| fast | 120ms | colour, chips, small state changes |
+| base | 180ms | page enter, cards, notices |
+| slow | 260ms | nav pill, step bar, the sign-in card |
+| enter curve | `cubic-bezier(0.22, 1, 0.36, 1)` | everything that arrives |
+| leave curve | `cubic-bezier(0.4, 0, 1, 1)` | everything that goes |
+| travel | 8px enter, 2px hover lift, 4px settle, 6px notice | |
+
+Rules that hold everywhere:
+
+- **Page change:** the old view fades out first (120ms), the scroll goes to the
+  top, then the new view fades in with an 8px rise (180ms). The three check-in
+  steps slide 8px from the right when going forward, from the left when going
+  back.
+- **Cards and rows:** fade 40ms apart, four at most (`staggerChildrenSx`).
+- **Counts:** a score counts up once on mount, in 600ms, and never loops.
+  `useCountUp` also sets the final value if frames are throttled.
+- **Chart:** the line draws once, the bars grow once, 30ms apart.
+- **Press:** primary buttons and toggles only, to 0.995.
+- **Voice:** the ring breathes every 2.4s while recording, and is still when not.
 - `prefers-reduced-motion: reduce` turns all of it off, in CSS and in the chart
   and page wrapper, so nothing moves and nothing stays hidden.
 - The crisis page has no animation at all.
@@ -180,6 +207,7 @@ src/
   main.tsx            app entry, theme mode provider
   App.tsx             routes
   theme.ts            palettes, tokens, MUI theme per mode
+  motion.ts           the one motion scale: times, curves, distances
   types.ts            shared data types
   lib/
     auth.ts           signIn, signOut, getUser, useUser
@@ -189,7 +217,7 @@ src/
   components/
     AppShell.tsx      top bar, mobile bar, page frame
     theme/            mode provider and storage
-    motion/           page transition, stagger helpers, reduced motion hook
+    motion/           page transition, stagger helpers, count-up, reduced motion
     ui/               PageTitle, SurfaceCard, EmptyState, DisclaimerLine, Kicker
     today/            steps row, week dots, loading and error states
     welcome/          explainer card, loading and error states

@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { Box, Link as MuiLink, Typography } from '@mui/material';
+import NoteAltOutlinedIcon from '@mui/icons-material/NoteAltOutlined';
 
+import EmptyState from '../ui/EmptyState';
 import { riseSx } from '../motion/styles';
 import { tokens } from '../../theme';
 import type { Entry } from '../../types';
@@ -15,9 +17,11 @@ export type RecentEntriesProps = {
 export default function RecentEntries({ items }: RecentEntriesProps) {
   if (items.length === 0) {
     return (
-      <Typography variant="body1" color="text.secondary">
-        No saved days in this range.
-      </Typography>
+      <EmptyState
+        icon={<NoteAltOutlinedIcon fontSize="large" />}
+        headline="No days in this range"
+        line="Pick a longer range, or save today's check-in."
+      />
     );
   }
 
@@ -41,10 +45,10 @@ export default function RecentEntries({ items }: RecentEntriesProps) {
               borderRadius: `${tokens.radii.control}px`,
               color: 'text.primary',
               borderTop: index === 0 ? 'none' : `1px solid ${tokens.colors.dividerSoft}`,
-              transition: `background-color ${tokens.motion.fast} ease-out, transform ${tokens.motion.fast} ease-out`,
+              transition: `background-color ${tokens.motion.fast} ${tokens.motion.enter}, transform ${tokens.motion.fast} ${tokens.motion.enter}`,
               '&:hover': {
                 bgcolor: tokens.colors.primaryLight,
-                transform: 'translateY(-1px)',
+                transform: 'translateY(-2px)',
               },
               '&:active': { transform: 'translateY(0)' },
               '&:focus-visible': {

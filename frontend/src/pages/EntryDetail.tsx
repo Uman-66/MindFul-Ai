@@ -5,6 +5,8 @@ import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded';
 import PageTitle from '../components/ui/PageTitle';
 import SurfaceCard from '../components/ui/SurfaceCard';
 import DisclaimerLine from '../components/ui/DisclaimerLine';
+import EmptyState from '../components/ui/EmptyState';
+import NoteAltOutlinedIcon from '@mui/icons-material/NoteAltOutlined';
 import BarList from '../components/dashboard/BarList';
 import JournalText from '../components/dashboard/JournalText';
 import {
@@ -15,7 +17,8 @@ import {
   voiceSentence,
 } from '../components/dashboard/helpers';
 import { useCheckins } from '../components/checkin/store';
-import { staggerChildrenSx } from '../components/motion/styles';
+import { pageStackSx, staggerChildrenSx } from '../components/motion/styles';
+import useCountUp from '../components/motion/useCountUp';
 import { tokens } from '../theme';
 
 /** One saved day, read in full. */
@@ -23,6 +26,8 @@ export default function EntryDetail() {
   const { id } = useParams<{ id: string }>();
   const entries = useCheckins();
   const entry = entries.find((item) => item.id === id);
+  // Counts up once, then stops.
+  const score = useCountUp(entry?.indicatorValue ?? 0);
 
   const backLink = (
     <MuiLink
@@ -34,6 +39,7 @@ export default function EntryDetail() {
         alignItems: 'center',
         gap: 0.5,
         alignSelf: 'flex-start',
+        minHeight: 44,
         color: 'text.secondary',
         fontSize: 14,
         fontWeight: 500,
@@ -53,27 +59,33 @@ export default function EntryDetail() {
 
   if (!entry) {
     return (
-      <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, ...staggerChildrenSx }}>
+      <Box sx={{ ...pageStackSx, ...staggerChildrenSx }}>
         {backLink}
-        <SurfaceCard title="Entry not found">
-          <Typography variant="body1" color="text.secondary" sx={{ mb: 2.5 }}>
-            {id
-              ? 'This day is not in your saved entries. It may have been removed.'
-              : 'This day has no entry. Pick a day from the dashboard.'}
-          </Typography>
-          <Button
-            variant="contained"
-            component={Link}
-            to="/dashboard"
-            sx={{
-              '&:focus-visible': {
-                outline: `2px solid ${tokens.colors.focusRing}`,
-                outlineOffset: 2,
-              },
-            }}
-          >
-            Go to dashboard
-          </Button>
+        <SurfaceCard>
+          <EmptyState
+            icon={<NoteAltOutlinedIcon fontSize="large" />}
+            headline="Entry not found"
+            line={
+              id
+                ? 'This day is not in your saved entries. It may have been removed.'
+                : 'This day has no entry. Pick a day from the dashboard.'
+            }
+            action={
+              <Button
+                variant="contained"
+                component={Link}
+                to="/dashboard"
+                sx={{
+                  '&:focus-visible': {
+                    outline: `2px solid ${tokens.colors.focusRing}`,
+                    outlineOffset: 2,
+                  },
+                }}
+              >
+                Go to dashboard
+              </Button>
+            }
+          />
         </SurfaceCard>
       </Box>
     );
@@ -84,7 +96,7 @@ export default function EntryDetail() {
   const voice = voiceSentence(entry, entries);
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, ...staggerChildrenSx }}>
+    <Box sx={{ ...pageStackSx, ...staggerChildrenSx }}>
       {backLink}
 
       <Box>
@@ -100,7 +112,7 @@ export default function EntryDetail() {
             component="p"
             sx={{ fontSize: { xs: 56, md: 64 }, fontWeight: 700, lineHeight: 1 }}
           >
-            {entry.indicatorValue}
+            {score}
           </Typography>
           <Typography variant="body1" color="text.secondary">
             out of 100
@@ -126,7 +138,7 @@ export default function EntryDetail() {
         <Typography
           variant="body1"
           component="p"
-          sx={{ whiteSpace: 'pre-line', lineHeight: 1.7 }}
+          sx={{ whiteSpace: 'pre-line', lineHeight: 1.6, maxWidth: tokens.layout.measure }}
         >
           <JournalText text={entry.journalText} keywords={entry.keywords} />
         </Typography>

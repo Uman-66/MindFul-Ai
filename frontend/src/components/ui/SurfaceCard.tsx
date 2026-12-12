@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import { Box, Card, CardContent, Typography } from '@mui/material';
 
 import Kicker from './Kicker';
+import { liftSx } from '../motion/styles';
+import { tokens } from '../../theme';
 
 export type SurfaceCardProps = {
   title?: string;
@@ -24,8 +26,8 @@ export default function SurfaceCard({
   const hasHeader = Boolean(kicker || title || subtitle || action);
 
   return (
-    <Card>
-      <CardContent sx={{ p: 3, '&:last-child': { pb: 3 } }}>
+    <Card sx={liftSx}>
+      <CardContent sx={{ p: `${tokens.layout.cardPadding}px`, '&:last-child': { pb: `${tokens.layout.cardPadding}px` } }}>
         {hasHeader ? (
           <Box
             sx={{
@@ -33,7 +35,7 @@ export default function SurfaceCard({
               alignItems: 'flex-start',
               justifyContent: 'space-between',
               gap: 2,
-              mb: children ? 2 : 0,
+              mb: children ? `${tokens.layout.titleGap}px` : 0,
             }}
           >
             <Box sx={{ minWidth: 0 }}>

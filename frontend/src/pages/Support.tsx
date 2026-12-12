@@ -10,7 +10,7 @@ import PageTitle from '../components/ui/PageTitle';
 import SurfaceCard from '../components/ui/SurfaceCard';
 import DisclaimerLine from '../components/ui/DisclaimerLine';
 import { HelpCard, HelpLinkCard } from '../components/support/HelpCard';
-import { riseSx, staggerChildrenSx } from '../components/motion/styles';
+import { pageStackSx, riseSx, staggerChildrenSx } from '../components/motion/styles';
 import { tokens } from '../theme';
 
 const COPING_TOOLS = [
@@ -38,10 +38,10 @@ const PEOPLE = [
 /** Help without alarm. */
 export default function Support() {
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, ...staggerChildrenSx }}>
+    <Box sx={{ ...pageStackSx, ...staggerChildrenSx }}>
       <PageTitle kicker="Help" title="Support" subtitle="Small steps that may help." />
 
-      <Typography variant="body1" color="text.secondary">
+      <Typography variant="body1" color="text.secondary" sx={{ maxWidth: tokens.layout.measure }}>
         You do not have to fix everything today. Pick one small thing.
       </Typography>
 
@@ -146,6 +146,7 @@ export default function Support() {
             display: 'inline-flex',
             alignItems: 'center',
             gap: 0.5,
+            minHeight: 44,
             py: 0.5,
             color: 'primary.main',
             fontWeight: 500,

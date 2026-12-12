@@ -23,7 +23,7 @@ import {
   trajectory,
 } from '../components/dashboard/helpers';
 import { useCheckins } from '../components/checkin/store';
-import { staggerChildrenSx } from '../components/motion/styles';
+import { pageStackSx, staggerChildrenSx } from '../components/motion/styles';
 import { tokens } from '../theme';
 import type { TrendRange } from '../types';
 
@@ -53,7 +53,7 @@ export default function Dashboard() {
       : 'No saved days';
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, ...staggerChildrenSx }}>
+    <Box sx={{ ...pageStackSx, ...staggerChildrenSx }}>
       <PageTitle kicker="Your days" title="Dashboard" subtitle="Your saved days, side by side." />
 
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>

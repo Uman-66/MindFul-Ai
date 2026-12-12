@@ -122,6 +122,7 @@ export default function AppShell({ children }: AppShellProps) {
                 display: 'flex',
                 alignItems: 'center',
                 gap: 1,
+                minHeight: 44,
                 textDecoration: 'none',
                 color: 'text.primary',
                 ...focusRingSx,
@@ -160,7 +161,7 @@ export default function AppShell({ children }: AppShellProps) {
                   bgcolor: tokens.colors.primaryLight,
                   boxShadow: 'inset 0 1px 0 ' + tokens.colors.cardHighlight,
                   pointerEvents: 'none',
-                  transition: `transform 240ms ${tokens.motion.easeOut}, width 240ms ${tokens.motion.easeOut}, opacity 120ms ease-out`,
+                  transition: `transform ${tokens.motion.slow} ${tokens.motion.enter}, width ${tokens.motion.slow} ${tokens.motion.enter}, opacity ${tokens.motion.fast} ${tokens.motion.enter}`,
                 }}
               />
               {NAV_ITEMS.map(({ label, to }) => (
@@ -172,13 +173,16 @@ export default function AppShell({ children }: AppShellProps) {
                   sx={{
                     position: 'relative',
                     zIndex: 1,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    minHeight: 44,
                     fontSize: 14,
                     fontWeight: 500,
                     color: 'text.secondary',
                     px: 1.5,
                     py: 0.5,
                     borderRadius: tokens.radii.pill,
-                    transition: `color ${tokens.motion.fast} ease-out`,
+                    transition: `color ${tokens.motion.fast} ${tokens.motion.enter}`,
                     '&:hover': { color: 'text.primary' },
                     '&.active': { color: 'primarySoftText', fontWeight: 600 },
                     ...focusRingSx,
@@ -212,9 +216,9 @@ export default function AppShell({ children }: AppShellProps) {
                 setAnchorEl(event.currentTarget)
               }
               sx={{
-                width: 32,
-                height: 32,
-                fontSize: 14,
+                width: 44,
+                height: 44,
+                fontSize: 15,
                 fontWeight: 600,
                 bgcolor: tokens.colors.primaryLight,
                 color: tokens.colors.primarySoftText,
@@ -301,7 +305,10 @@ export default function AppShell({ children }: AppShellProps) {
                   display: 'flex',
                   flexDirection: 'column',
                   alignItems: 'center',
+                  justifyContent: 'center',
                   gap: 0.25,
+                  minWidth: 64,
+                  minHeight: 48,
                   px: 2,
                   py: 0.5,
                   textDecoration: 'none',
@@ -309,7 +316,8 @@ export default function AppShell({ children }: AppShellProps) {
                   fontSize: 12,
                   borderRadius: tokens.radii.pill,
                   bgcolor: active ? tokens.colors.primaryLight : 'transparent',
-                  transition: `color ${tokens.motion.fast} ease-out, background-color ${tokens.motion.fast} ease-out`,
+                  transition: `color ${tokens.motion.fast} ${tokens.motion.enter}, background-color ${tokens.motion.fast} ${tokens.motion.enter}`,
+                  '&:active': { transform: 'scale(0.995)' },
                   ...focusRingSx,
                 }}
               >

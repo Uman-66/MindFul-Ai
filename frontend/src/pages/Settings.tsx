@@ -25,7 +25,7 @@ import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined';
 import PageTitle from '../components/ui/PageTitle';
 import SurfaceCard from '../components/ui/SurfaceCard';
 import SettingRow from '../components/settings/SettingRow';
-import { staggerChildrenSx } from '../components/motion/styles';
+import { noticeSx, pageStackSx, staggerChildrenSx } from '../components/motion/styles';
 import { useThemeMode } from '../components/theme/ThemeModeProvider';
 import {
   REMINDER_KEY,
@@ -124,7 +124,7 @@ export default function Settings() {
   };
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, ...staggerChildrenSx }}>
+    <Box sx={{ ...pageStackSx, ...staggerChildrenSx }}>
       <PageTitle
         kicker="Account"
         title="Settings"
@@ -289,7 +289,7 @@ export default function Settings() {
         </Box>
 
         {exported !== null ? (
-          <Box role="status" sx={{ mt: 2 }}>
+          <Box role="status" sx={{ mt: 2, ...noticeSx }}>
             <Typography variant="caption" color="text.secondary">
               Downloaded {exported} {exported === 1 ? 'day' : 'days'}. Look in your download
               folder.
@@ -298,7 +298,7 @@ export default function Settings() {
         ) : null}
 
         {exportFailed ? (
-          <Box role="alert" sx={{ mt: 2 }}>
+          <Box role="alert" sx={{ mt: 2, ...noticeSx }}>
             <Typography variant="caption" color="text.secondary">
               The download did not start. Check that this browser allows downloads, then try
               again.
@@ -314,7 +314,7 @@ export default function Settings() {
               borderRadius: 2,
               border: `1px solid ${tokens.colors.border}`,
               bgcolor: tokens.colors.background,
-              animation: 'mp-fade 180ms ease-out both',
+              ...noticeSx,
             }}
           >
             <Typography variant="subtitle2" component="p">
@@ -376,6 +376,9 @@ export default function Settings() {
         underline="none"
         sx={{
           alignSelf: 'flex-start',
+          display: 'inline-flex',
+          alignItems: 'center',
+          minHeight: 44,
           color: 'text.secondary',
           fontSize: 14,
           fontWeight: 500,

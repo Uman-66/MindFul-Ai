@@ -12,7 +12,7 @@ import type { CheckinStep } from '../components/today/CheckinSteps';
 import WeekDots from '../components/today/WeekDots';
 import type { WeekDay } from '../components/today/WeekDots';
 import { TodayError, TodayLoading } from '../components/today/TodayStates';
-import { staggerChildrenSx } from '../components/motion/styles';
+import { pageStackSx, staggerChildrenSx } from '../components/motion/styles';
 import { entries } from '../mock/entries';
 import profile from '../mock/profile';
 
@@ -133,16 +133,16 @@ export default function Today() {
       : `${data.streak} ${data.streak === 1 ? 'day' : 'days'} in a row`;
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, ...staggerChildrenSx }}>
+    <Box sx={{ ...pageStackSx, ...staggerChildrenSx }}>
       <PageTitle
         kicker="Today"
         title={`Hello, ${profile.name.split(' ')[0]}`}
         subtitle={data.todayLabel}
       />
 
-              <SurfaceCard
-          kicker="Steps"
-          title="Today's check-in"
+      <SurfaceCard
+        kicker="Steps"
+        title="Today's check-in"
         subtitle={
           data.doneToday
             ? 'All three steps are done. Nice work.'

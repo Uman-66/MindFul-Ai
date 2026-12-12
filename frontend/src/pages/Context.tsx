@@ -12,6 +12,7 @@ import {
 import PageTitle from '../components/ui/PageTitle';
 import SurfaceCard from '../components/ui/SurfaceCard';
 import StepProgress from '../components/checkin/StepProgress';
+import { pageStackSx } from '../components/motion/styles';
 import {
   clearDraft,
   readDraft,
@@ -192,7 +193,7 @@ export default function Context() {
   }
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+    <Box sx={{ ...pageStackSx }}>
       <PageTitle
         title="Sleep, study and stress"
         subtitle="Move the sliders. Your values save as a draft."
