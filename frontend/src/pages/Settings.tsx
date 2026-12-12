@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   Avatar,
   Box,
@@ -39,7 +39,8 @@ import {
   writeFlag,
 } from '../components/settings/storage';
 import { clearDraft } from '../components/checkin/draft';
-import { useCheckins } from '../components/checkin/store';
+import { clearEntries, useCheckins } from '../components/checkin/store';
+import { signOut, useUser } from '../lib/auth';
 import profile from '../mock/profile';
 import { tokens } from '../theme';
 
@@ -72,7 +73,9 @@ const listSx = {
 
 /** Profile, appearance, consent, saved data and a plain about section. */
 export default function Settings() {
+  const navigate = useNavigate();
   const entries = useCheckins();
+  const user = useUser();
   const { mode, setMode } = useThemeMode();
   const dark = mode === 'dark';
 
@@ -101,6 +104,7 @@ export default function Settings() {
 
   const onDelete = () => {
     clearDraft();
+    clearEntries();
     clearLocalSettings();
     setVoice(false);
     setShareData(false);
@@ -109,8 +113,15 @@ export default function Settings() {
     setStage('done');
   };
 
-  const firstLetter = profile.name.trim().charAt(0).toUpperCase() || '?';
+  const displayName = user?.name ?? profile.name;
+  const displayEmail = user?.email ?? emailFor(profile.name);
+  const firstLetter = displayName.trim().charAt(0).toUpperCase() || '?';
   const dayLabel = entries.length === 1 ? 'day' : 'days';
+
+  const onSignOut = async () => {
+    await signOut();
+    navigate('/');
+  };
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, ...staggerChildrenSx }}>
@@ -137,10 +148,10 @@ export default function Settings() {
           </Avatar>
           <Box sx={{ minWidth: 0 }}>
             <Typography variant="h2" component="p">
-              {profile.name}
+              {displayName}
             </Typography>
             <Typography variant="caption" color="text.secondary" component="p">
-              {emailFor(profile.name)}
+              {displayEmail}
             </Typography>
             <Typography variant="caption" color="text.secondary" component="p">
               {profile.year}
@@ -166,7 +177,7 @@ export default function Settings() {
             title="Dark mode"
             line={
               dark
-                ? 'On. Dark surfaces with soft indigo and teal.'
+                ? 'On. Warm dark surfaces with forest green.'
                 : 'Off. Light surfaces with dark text.'
             }
             control={
@@ -254,13 +265,13 @@ export default function Settings() {
             <SettingRow
               icon={<DeleteIcon fontSize="small" />}
               title="Delete all my data"
-              line="Done. Your draft and your saved settings are cleared on this device."
+              line="Done. Your saved days, your draft and your settings are cleared on this device."
             />
           ) : (
             <SettingRow
               icon={<DeleteIcon fontSize="small" />}
               title="Delete all my data"
-              line="Removes your draft and your choices from this browser."
+              line="Removes your saved days, your draft and your choices from this browser."
               onClick={() => setStage('confirm')}
             />
           )}
@@ -268,7 +279,12 @@ export default function Settings() {
           <SettingRow
             icon={<LogoutIcon fontSize="small" />}
             title="Sign out"
-            line="Not available in this version. There is no server account yet."
+            line={
+              user
+                ? `Signed in as ${user.email}. You will go back to the welcome page.`
+                : 'You are not signed in on this device.'
+            }
+            onClick={() => void onSignOut()}
           />
         </Box>
 
@@ -305,8 +321,8 @@ export default function Settings() {
               Delete your local data?
             </Typography>
             <Typography variant="caption" color="text.secondary" component="p" sx={{ mt: 0.5 }}>
-              This removes your draft and your saved choices from this browser. It cannot be
-              undone.
+              This removes your saved days, your draft and your saved choices from this
+              browser. It cannot be undone.
             </Typography>
             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mt: 2 }}>
               <Button variant="contained" onClick={onDelete} sx={linkFocus}>

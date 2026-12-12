@@ -4,7 +4,10 @@ import { Box, Button, TextField, Typography } from '@mui/material';
 
 import PageTitle from '../components/ui/PageTitle';
 import SurfaceCard from '../components/ui/SurfaceCard';
+import SafetyNote from '../components/checkin/SafetyNote';
+import StepProgress from '../components/checkin/StepProgress';
 import { readDraft, writeDraft } from '../components/checkin/draft';
+import { hasSafetyConcern } from '../lib/safety';
 
 const MAX_CHARS = 2000;
 const SAVE_DELAY_MS = 600;
@@ -22,6 +25,7 @@ export default function Journal() {
   const [status, setStatus] = useState<Status>('loading');
   const [text, setText] = useState('');
   const [saveState, setSaveState] = useState<SaveState>('idle');
+  const [safetyHidden, setSafetyHidden] = useState(false);
 
   useEffect(() => {
     try {
@@ -47,6 +51,7 @@ export default function Journal() {
 
   const goNext = () => navigate('/checkin/voice');
   const words = countWords(text);
+  const showSafety = hasSafetyConcern(text) && !safetyHidden;
 
   if (status === 'loading') {
     return (
@@ -84,12 +89,17 @@ export default function Journal() {
         subtitle="Write a few lines about today. About 50 words is enough."
       />
 
+      <StepProgress step={1} />
+
       <SurfaceCard>
         <TextField
           label="Your day"
           placeholder="Today I…"
           value={text}
-          onChange={(event) => setText(event.target.value)}
+          onChange={(event) => {
+            setText(event.target.value);
+            setSafetyHidden(false);
+          }}
           multiline
           minRows={6}
           maxRows={10}
@@ -136,6 +146,8 @@ export default function Journal() {
               : 'Saved as a draft on this device.'}
         </Typography>
       </SurfaceCard>
+
+      {showSafety ? <SafetyNote onDismiss={() => setSafetyHidden(true)} /> : null}
 
       <Box sx={{ display: 'flex', flexDirection: 'column-reverse', gap: 1 }}>
         <Button

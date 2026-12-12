@@ -5,6 +5,7 @@ import {
   Button,
   ButtonBase,
   Link as MuiLink,
+  TextField,
   Typography,
 } from '@mui/material';
 import MicNoneOutlinedIcon from '@mui/icons-material/MicNoneOutlined';
@@ -16,7 +17,10 @@ import DeleteOutlineOutlinedIcon from '@mui/icons-material/DeleteOutlineOutlined
 
 import PageTitle from '../components/ui/PageTitle';
 import SurfaceCard from '../components/ui/SurfaceCard';
+import SafetyNote from '../components/checkin/SafetyNote';
+import StepProgress from '../components/checkin/StepProgress';
 import { readDraft, writeDraft } from '../components/checkin/draft';
+import { hasSafetyConcern } from '../lib/safety';
 import { tokens } from '../theme';
 
 const MAX_SECONDS = 30;
@@ -39,6 +43,8 @@ export default function Voice() {
   const [voiceUrl, setVoiceUrl] = useState<string | null>(null);
   const [playing, setPlaying] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [transcript, setTranscript] = useState('');
+  const [safetyHidden, setSafetyHidden] = useState(false);
 
   const recorderRef = useRef<MediaRecorder | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -66,6 +72,7 @@ export default function Voice() {
         window.localStorage.getItem(CONSENT_KEY) === 'true' ? 'given' : 'missing',
       );
       const draft = readDraft();
+      setTranscript(draft.voiceTranscript ?? '');
       if (typeof draft.voiceSeconds === 'number' && draft.voiceSeconds > 0) {
         setSavedSeconds(draft.voiceSeconds);
         setSeconds(draft.voiceSeconds);
@@ -295,6 +302,7 @@ export default function Voice() {
 
   const recording = phase === 'recording';
   const hasNote = Boolean(voiceUrl) && savedSeconds > 0;
+  const showSafety = hasSafetyConcern(transcript) && !safetyHidden;
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -302,6 +310,8 @@ export default function Voice() {
         title="Voice note"
         subtitle="Say how you feel. 30 seconds is enough."
       />
+
+      <StepProgress step={2} />
 
       <SurfaceCard>
         <Box sx={{ textAlign: 'center' }}>
@@ -482,8 +492,35 @@ export default function Voice() {
           </Box>
         ) : null}
 
+        <Box sx={{ mt: 3 }}>
+          <TextField
+            label="Short transcript (optional)"
+            placeholder="A few words of what you said…"
+            value={transcript}
+            onChange={(event) => {
+              setTranscript(event.target.value);
+              setSafetyHidden(false);
+              writeDraft({ voiceTranscript: event.target.value });
+            }}
+            multiline
+            minRows={2}
+            maxRows={4}
+            fullWidth
+            slotProps={{
+              inputLabel: { shrink: true },
+              htmlInput: { maxLength: 500 },
+            }}
+          />
+          <Typography variant="caption" color="text.secondary" component="p" sx={{ mt: 1 }}>
+            Only if you want to. It helps the app look for signs that you need
+            support.
+          </Typography>
+        </Box>
+
         <audio ref={playerRef} src={voiceUrl ?? undefined} preload="metadata" />
       </SurfaceCard>
+
+      {showSafety ? <SafetyNote onDismiss={() => setSafetyHidden(true)} /> : null}
 
       <Box sx={{ display: 'flex', flexDirection: 'column-reverse', gap: 1 }}>
         <Button

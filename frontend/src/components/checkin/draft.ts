@@ -6,6 +6,8 @@ import type { Checkin } from '../../types';
  */
 export type CheckinDraft = {
   journalText?: string;
+  /** Short typed copy of the voice note, used for the safety check. */
+  voiceTranscript?: string;
   voiceSeconds?: number | null;
   sleepHours?: number;
   studyHours?: number;

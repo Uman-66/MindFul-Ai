@@ -3,6 +3,7 @@ import { Box, Button, Typography } from '@mui/material';
 
 import AppShell from './components/AppShell';
 import Welcome from './pages/Welcome';
+import SignIn from './pages/SignIn';
 import Today from './pages/Today';
 import Journal from './pages/Journal';
 import Voice from './pages/Voice';
@@ -35,6 +36,7 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Welcome />} />
+        <Route path="/signin" element={<SignIn />} />
 
         <Route
           path="/today"

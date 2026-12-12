@@ -1,4 +1,10 @@
-import { useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 import type { ReactNode } from 'react';
 import type { MouseEvent } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
@@ -26,6 +32,7 @@ import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined';
 import PageTransition from './motion/PageTransition';
 import { focusRingSx } from './motion/styles';
 import { useThemeMode } from './theme/ThemeModeProvider';
+import { signOut, useUser } from '../lib/auth';
 import { tokens } from '../theme';
 
 /** The four top-level destinations. */
@@ -48,9 +55,44 @@ export default function AppShell({ children }: AppShellProps) {
   const navigate = useNavigate();
   const location = useLocation();
   const { mode, toggle } = useThemeMode();
+  const user = useUser();
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const menuOpen = Boolean(anchorEl);
   const dark = mode === 'dark';
+  const initial = (user?.name ?? 'MindPulse').trim().charAt(0).toUpperCase() || 'M';
+
+  const handleSignOut = async () => {
+    setAnchorEl(null);
+    await signOut();
+    navigate('/');
+  };
+
+  // The pill behind the active top-bar link glides to its new place.
+  const navRef = useRef<HTMLElement | null>(null);
+  const pillRef = useRef<HTMLDivElement | null>(null);
+
+  const placePill = useCallback(() => {
+    const nav = navRef.current;
+    const pill = pillRef.current;
+    if (!nav || !pill) return;
+    const active = nav.querySelector<HTMLElement>('a.active');
+    if (!active) {
+      pill.style.opacity = '0';
+      return;
+    }
+    pill.style.opacity = '1';
+    pill.style.width = `${active.offsetWidth}px`;
+    pill.style.transform = `translateX(${active.offsetLeft}px)`;
+  }, []);
+
+  useLayoutEffect(() => {
+    placePill();
+  }, [placePill, location.pathname]);
+
+  useEffect(() => {
+    window.addEventListener('resize', placePill);
+    return () => window.removeEventListener('resize', placePill);
+  }, [placePill]);
 
   return (
     <Box sx={{ minHeight: '100vh', bgcolor: 'background.default' }}>
@@ -99,7 +141,28 @@ export default function AppShell({ children }: AppShellProps) {
               </Typography>
             </Box>
 
-            <Box component="nav" sx={{ display: { xs: 'none', md: 'flex' }, gap: 3 }}>
+            <Box
+              component="nav"
+              ref={navRef}
+              sx={{ display: { xs: 'none', md: 'flex' }, gap: 1, position: 'relative' }}
+            >
+              <Box
+                ref={pillRef}
+                aria-hidden
+                sx={{
+                  position: 'absolute',
+                  top: 0,
+                  bottom: 0,
+                  left: 0,
+                  width: 0,
+                  opacity: 0,
+                  borderRadius: tokens.radii.pill,
+                  bgcolor: tokens.colors.primaryLight,
+                  boxShadow: 'inset 0 1px 0 ' + tokens.colors.cardHighlight,
+                  pointerEvents: 'none',
+                  transition: `transform 240ms ${tokens.motion.easeOut}, width 240ms ${tokens.motion.easeOut}, opacity 120ms ease-out`,
+                }}
+              />
               {NAV_ITEMS.map(({ label, to }) => (
                 <MuiLink
                   key={to}
@@ -107,19 +170,17 @@ export default function AppShell({ children }: AppShellProps) {
                   to={to}
                   underline="none"
                   sx={{
+                    position: 'relative',
+                    zIndex: 1,
                     fontSize: 14,
                     fontWeight: 500,
                     color: 'text.secondary',
                     px: 1.5,
                     py: 0.5,
                     borderRadius: tokens.radii.pill,
-                    transition: `color ${tokens.motion.fast} ease-out, background-color ${tokens.motion.fast} ease-out`,
-                    '&:hover': { color: 'text.primary', bgcolor: tokens.colors.primaryLight },
-                    '&.active': {
-                      color: 'primarySoftText',
-                      bgcolor: tokens.colors.primaryLight,
-                      boxShadow: 'inset 0 1px 0 ' + tokens.colors.cardHighlight,
-                    },
+                    transition: `color ${tokens.motion.fast} ease-out`,
+                    '&:hover': { color: 'text.primary' },
+                    '&.active': { color: 'primarySoftText', fontWeight: 600 },
                     ...focusRingSx,
                   }}
                 >
@@ -146,7 +207,7 @@ export default function AppShell({ children }: AppShellProps) {
 
             <Avatar
               component="button"
-              aria-label="Account menu"
+              aria-label={`Account menu for ${user?.name ?? 'this device'}`}
               onClick={(event: MouseEvent<HTMLButtonElement>) =>
                 setAnchorEl(event.currentTarget)
               }
@@ -161,7 +222,7 @@ export default function AppShell({ children }: AppShellProps) {
                 cursor: 'pointer',
               }}
             >
-              MA
+              {initial}
             </Avatar>
             <Menu
               anchorEl={anchorEl}
@@ -169,7 +230,18 @@ export default function AppShell({ children }: AppShellProps) {
               onClose={() => setAnchorEl(null)}
               anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
               transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+              slotProps={{ paper: { sx: { minWidth: 220 } } }}
             >
+              <MenuItem disabled sx={{ opacity: 1 }}>
+                <Box sx={{ minWidth: 0 }}>
+                  <Typography variant="subtitle2" component="p" noWrap>
+                    {user?.name ?? 'Not signed in'}
+                  </Typography>
+                  <Typography variant="caption" component="p" color="text.secondary" noWrap>
+                    {user?.email ?? 'Local account'}
+                  </Typography>
+                </Box>
+              </MenuItem>
               <MenuItem
                 onClick={() => {
                   setAnchorEl(null);
@@ -178,12 +250,7 @@ export default function AppShell({ children }: AppShellProps) {
               >
                 Settings
               </MenuItem>
-              <MenuItem
-                onClick={() => {
-                  setAnchorEl(null);
-                  navigate('/');
-                }}
-              >
+              <MenuItem onClick={() => void handleSignOut()}>
                 <LogoutOutlinedIcon fontSize="small" sx={{ mr: 1 }} />
                 Sign out
               </MenuItem>

@@ -15,6 +15,7 @@ import SurfaceCard from '../components/ui/SurfaceCard';
 import WelcomePoint from '../components/welcome/WelcomePoint';
 import { riseSx } from '../components/motion/styles';
 import { WelcomeError, WelcomeLoading } from '../components/welcome/WelcomeStates';
+import { useUser } from '../lib/auth';
 import { tokens } from '../theme';
 
 const TERMS_KEY = 'mp.terms';
@@ -43,6 +44,7 @@ const POINTS = [
 /** Welcome and consent screen. Shown before any data is collected. */
 export default function Welcome() {
   const navigate = useNavigate();
+  const user = useUser();
   const [status, setStatus] = useState<Status>('loading');
   const [terms, setTerms] = useState(false);
   const [voice, setVoice] = useState(false);
@@ -62,6 +64,11 @@ export default function Welcome() {
   useEffect(() => {
     loadConsent();
   }, [loadConsent]);
+
+  // A signed-in person does not need the welcome page again.
+  useEffect(() => {
+    if (user) navigate('/today', { replace: true });
+  }, [user, navigate]);
 
   const handleStart = () => {
     try {
@@ -186,7 +193,7 @@ export default function Welcome() {
               </Button>
               <Button
                 component={Link}
-                to="/today"
+                to="/signin"
                 variant="text"
                 fullWidth
                 sx={{ color: 'text.secondary' }}
