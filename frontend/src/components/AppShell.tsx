@@ -104,7 +104,8 @@ export default function AppShell({ children }: AppShellProps) {
           bgcolor: tokens.colors.glass,
           backdropFilter: 'blur(12px)',
           WebkitBackdropFilter: 'blur(12px)',
-          borderBottom: `1px solid ${tokens.colors.border}`,
+          // The bar sits on a hairline of gold.
+          borderBottom: `1px solid ${tokens.colors.hairline}`,
         }}
       >
         <Container
@@ -158,8 +159,7 @@ export default function AppShell({ children }: AppShellProps) {
                   width: 0,
                   opacity: 0,
                   borderRadius: tokens.radii.pill,
-                  bgcolor: tokens.colors.primaryLight,
-                  boxShadow: 'inset 0 1px 0 ' + tokens.colors.cardHighlight,
+                  bgcolor: tokens.colors.primary,
                   pointerEvents: 'none',
                   transition: `transform ${tokens.motion.slow} ${tokens.motion.enter}, width ${tokens.motion.slow} ${tokens.motion.enter}, opacity ${tokens.motion.fast} ${tokens.motion.enter}`,
                 }}
@@ -184,7 +184,7 @@ export default function AppShell({ children }: AppShellProps) {
                     borderRadius: tokens.radii.pill,
                     transition: `color ${tokens.motion.fast} ${tokens.motion.enter}`,
                     '&:hover': { color: 'text.primary' },
-                    '&.active': { color: 'primarySoftText', fontWeight: 600 },
+                    '&.active': { color: tokens.colors.onPrimary, fontWeight: 600 },
                     ...focusRingSx,
                   }}
                 >
@@ -288,7 +288,7 @@ export default function AppShell({ children }: AppShellProps) {
           bgcolor: tokens.colors.glass,
           backdropFilter: 'blur(12px)',
           WebkitBackdropFilter: 'blur(12px)',
-          borderTop: `1px solid ${tokens.colors.border}`,
+          borderTop: `1px solid ${tokens.colors.hairline}`,
         }}
       >
         <Box sx={{ display: 'flex', justifyContent: 'space-around', py: 1 }}>
@@ -312,10 +312,10 @@ export default function AppShell({ children }: AppShellProps) {
                   px: 2,
                   py: 0.5,
                   textDecoration: 'none',
-                  color: active ? 'primarySoftText' : 'text.secondary',
+                  color: active ? tokens.colors.onPrimary : 'text.secondary',
                   fontSize: 12,
                   borderRadius: tokens.radii.pill,
-                  bgcolor: active ? tokens.colors.primaryLight : 'transparent',
+                  bgcolor: active ? tokens.colors.primary : 'transparent',
                   transition: `color ${tokens.motion.fast} ${tokens.motion.enter}, background-color ${tokens.motion.fast} ${tokens.motion.enter}`,
                   '&:active': { transform: 'scale(0.995)' },
                   ...focusRingSx,

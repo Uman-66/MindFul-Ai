@@ -177,7 +177,7 @@ export default function Settings() {
             title="Dark mode"
             line={
               dark
-                ? 'On. Warm dark surfaces with forest green.'
+                ? 'On. Warm dark surfaces with olive and gold.'
                 : 'Off. Light surfaces with dark text.'
             }
             control={

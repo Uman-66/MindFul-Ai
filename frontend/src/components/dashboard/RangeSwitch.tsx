@@ -34,6 +34,7 @@ export default function RangeSwitch({ value, onChange }: RangeSwitchProps) {
         '& .MuiToggleButton-root': {
           flex: { xs: 1, sm: 'none' },
           borderColor: tokens.colors.border,
+          bgcolor: tokens.colors.surfaceElevated,
           color: tokens.colors.textSecondary,
           fontSize: 14,
           fontWeight: 500,
@@ -42,9 +43,10 @@ export default function RangeSwitch({ value, onChange }: RangeSwitchProps) {
           textTransform: 'none',
         },
         '& .MuiToggleButton-root.Mui-selected': {
-          bgcolor: tokens.colors.primaryLight,
-          color: tokens.colors.primarySoftText,
-          '&:hover': { bgcolor: tokens.colors.primaryLight },
+          bgcolor: tokens.colors.primary,
+          color: tokens.colors.onPrimary,
+          borderColor: tokens.colors.primaryDark,
+          '&:hover': { bgcolor: tokens.colors.primary },
         },
       }}
     >

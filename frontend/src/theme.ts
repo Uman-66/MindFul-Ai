@@ -15,7 +15,11 @@ export type PaletteTokens = {
   surface: string;
   /** Second surface: bar tracks, skeletons, quiet panels. */
   surfaceElevated: string;
+  /** A third, deeper tone: wells and fields that sit below the page. */
+  surfaceSunken: string;
   border: string;
+  /** A stronger line, for edges that must be seen. */
+  borderStrong: string;
   textPrimary: string;
   textSecondary: string;
   /** Third text tone for captions and axis labels. */
@@ -29,8 +33,18 @@ export type PaletteTokens = {
   onPrimary: string;
   accent: string;
   accentLight: string;
+  /** Readable terracotta for words and links on a soft tint. */
+  accentText: string;
   /** Readable text on a solid accent fill. */
   onAccent: string;
+  /** Small highlights only: hairlines and the trend arrow. */
+  gold: string;
+  /** The gold as readable ink, for the trend arrow. */
+  goldInk: string;
+  /** A hairline in gold, for the bar edges. */
+  hairline: string;
+  /** A barely-there wash at the top of the page. */
+  wash: string;
   success: string;
   warning: string;
   error: string;
@@ -48,58 +62,72 @@ export type PaletteTokens = {
 
 export const palettes: Record<ThemeMode, PaletteTokens> = {
   light: {
-    background: '#FAF7F2',
-    surface: '#FFFFFF',
-    surfaceElevated: '#F4EFE6',
-    border: '#E4DCCF',
-    textPrimary: '#1E2019',
-    textSecondary: '#6B6F63',
-    textSoft: '#8A8F80',
-    primary: '#2F6F55',
-    primaryDark: '#245243',
-    primaryLight: '#E6F0EA',
-    primarySoftText: '#1F4E3C',
-    onPrimary: '#FFFFFF',
-    accent: '#C97B2E',
-    accentLight: '#F8EBDC',
-    onAccent: '#231A0F',
-    success: '#2F7D53',
-    warning: '#B4762A',
-    // No red in this app. Error states use the warm amber.
-    error: '#B4762A',
-    focusRing: '#4E9A78',
-    skeleton: '#F1EAE0',
-    texture: 'rgba(150,124,96,0.07)',
-    glass: 'rgba(250,247,242,0.78)',
-    dividerSoft: 'rgba(228,220,207,0.7)',
-    cardHighlight: 'rgba(255,255,255,0.9)',
+    background: '#FAF4E8',
+    surface: '#FFFCF5',
+    surfaceElevated: '#F2EADB',
+    surfaceSunken: '#F4EEE1',
+    border: '#E2D7C1',
+    borderStrong: '#CFC1A4',
+    textPrimary: '#221F19',
+    textSecondary: '#6E6455',
+    textSoft: '#706655',
+    primary: '#4A5726',
+    primaryDark: '#38421D',
+    primaryLight: '#E9ECDA',
+    primarySoftText: '#33401C',
+    onPrimary: '#FBF7EC',
+    accent: '#B4562F',
+    accentLight: '#F7E4D9',
+    accentText: '#8C3F20',
+    onAccent: '#FDF6EE',
+    gold: '#C79A3C',
+    goldInk: '#8E6818',
+    hairline: 'rgba(199,154,60,0.45)',
+    wash: 'radial-gradient(1100px 460px at 50% -12%, rgba(255,252,245,0.95), rgba(255,252,245,0) 70%)',
+    success: '#49733D',
+    warning: '#966516',
+    // No red in this app. Error states use the warm ochre.
+    error: '#966516',
+    focusRing: '#6E7F3A',
+    skeleton: '#F1E8D6',
+    texture: 'rgba(163,138,94,0.07)',
+    glass: 'rgba(255,252,245,0.84)',
+    dividerSoft: 'rgba(226,215,193,0.7)',
+    cardHighlight: 'rgba(255,252,245,0.9)',
   },
   dark: {
-    background: '#14150F',
-    surface: '#1C1E16',
-    surfaceElevated: '#24271C',
-    border: '#333629',
-    textPrimary: '#F1EEE6',
-    textSecondary: '#A8AC9B',
-    textSoft: '#8B8F7E',
-    primary: '#6FB894',
-    primaryDark: '#4E9A78',
-    primaryLight: '#23342A',
-    primarySoftText: '#B9E3CC',
-    onPrimary: '#0E1A14',
-    accent: '#E0A356',
-    accentLight: '#33291B',
-    onAccent: '#1B1408',
-    success: '#5FB98A',
-    warning: '#D9A24F',
-    // No red in this app. Error states use the warm amber.
-    error: '#D9A24F',
-    focusRing: '#8FD0AF',
-    skeleton: '#23261B',
-    texture: 'rgba(241,238,230,0.05)',
-    glass: 'rgba(28,30,22,0.78)',
-    dividerSoft: 'rgba(51,54,41,0.85)',
-    cardHighlight: 'rgba(241,238,230,0.07)',
+    background: '#191710',
+    surface: '#231F17',
+    surfaceElevated: '#2C2820',
+    surfaceSunken: '#1E1B13',
+    border: '#3B3527',
+    borderStrong: '#4E4633',
+    textPrimary: '#F5EEDD',
+    textSecondary: '#B3A791',
+    textSoft: '#9B9078',
+    primary: '#A9C06B',
+    primaryDark: '#8AA352',
+    primaryLight: '#2A2F1F',
+    primarySoftText: '#DCE7BD',
+    onPrimary: '#171B10',
+    accent: '#E0805A',
+    accentLight: '#3A2820',
+    accentText: '#F0B394',
+    onAccent: '#201510',
+    gold: '#DDB45E',
+    goldInk: '#DDB45E',
+    hairline: 'rgba(221,180,94,0.38)',
+    wash: 'radial-gradient(1100px 500px at 50% -12%, rgba(169,192,107,0.13), rgba(169,192,107,0) 70%)',
+    success: '#7FB37A',
+    warning: '#DDB45E',
+    // No red in this app. Error states use the warm gold.
+    error: '#DDB45E',
+    focusRing: '#BCCE8C',
+    skeleton: '#2A2519',
+    texture: 'rgba(245,238,221,0.05)',
+    glass: 'rgba(35,31,23,0.84)',
+    dividerSoft: 'rgba(59,53,39,0.85)',
+    cardHighlight: 'rgba(245,238,221,0.10)',
   },
 };
 
@@ -110,15 +138,16 @@ export const palettes: Record<ThemeMode, PaletteTokens> = {
 export const shadows: Record<ThemeMode, { card: string; lift: string }> = {
   light: {
     card:
-      'inset 0 1px 0 rgba(255,255,255,0.9), 0 1px 2px rgba(74,58,36,0.06), 0 10px 30px -16px rgba(74,58,36,0.24)',
+      'inset 0 1px 0 rgba(255,252,245,0.9), 0 1px 2px rgba(74,58,36,0.06), 0 10px 30px -16px rgba(74,58,36,0.24)',
     lift:
-      'inset 0 1px 0 rgba(255,255,255,0.9), 0 2px 4px rgba(74,58,36,0.08), 0 16px 36px -14px rgba(74,58,36,0.28)',
+      'inset 0 1px 0 rgba(255,252,245,0.9), 0 2px 4px rgba(74,58,36,0.08), 0 16px 36px -14px rgba(74,58,36,0.28)',
   },
   dark: {
+    // A lighter top edge so the card lifts off the page, over warm ink.
     card:
-      'inset 0 1px 0 rgba(241,238,230,0.07), 0 1px 2px rgba(8,9,5,0.5), 0 12px 32px -16px rgba(8,9,5,0.7)',
+      'inset 0 1px 0 rgba(245,238,221,0.10), 0 1px 2px rgba(12,9,5,0.55), 0 12px 32px -16px rgba(12,9,5,0.75)',
     lift:
-      'inset 0 1px 0 rgba(241,238,230,0.09), 0 2px 6px rgba(8,9,5,0.5), 0 18px 40px -14px rgba(8,9,5,0.76)',
+      'inset 0 1px 0 rgba(245,238,221,0.13), 0 2px 6px rgba(12,9,5,0.55), 0 18px 40px -14px rgba(12,9,5,0.8)',
   },
 };
 
@@ -162,7 +191,9 @@ export const tokens = {
     background: 'var(--mp-background)',
     surface: 'var(--mp-surface)',
     surfaceElevated: 'var(--mp-surface-elevated)',
+    surfaceSunken: 'var(--mp-surface-sunken)',
     border: 'var(--mp-border)',
+    borderStrong: 'var(--mp-border-strong)',
     textPrimary: 'var(--mp-text-primary)',
     textSecondary: 'var(--mp-text-secondary)',
     textSoft: 'var(--mp-text-soft)',
@@ -173,7 +204,12 @@ export const tokens = {
     onPrimary: 'var(--mp-on-primary)',
     accent: 'var(--mp-accent)',
     accentLight: 'var(--mp-accent-light)',
+    accentText: 'var(--mp-accent-text)',
     onAccent: 'var(--mp-on-accent)',
+    gold: 'var(--mp-gold)',
+    goldInk: 'var(--mp-gold-ink)',
+    hairline: 'var(--mp-hairline)',
+    wash: 'var(--mp-wash)',
     success: 'var(--mp-success)',
     warning: 'var(--mp-warning)',
     error: 'var(--mp-error)',
@@ -330,15 +366,11 @@ export function createAppTheme(mode: ThemeMode): Theme {
       success: { main: c.success },
       warning: { main: c.warning },
       error: { main: c.error },
-      ...(dark
-        ? {
-            action: {
-              disabled: c.textSecondary,
-              disabledBackground: c.border,
-              disabledOpacity: 0.7,
-            },
-          }
-        : {}),
+      action: {
+        disabled: dark ? c.textSecondary : c.textSoft,
+        disabledBackground: dark ? c.border : c.surfaceSunken,
+        ...(dark ? { disabledOpacity: 0.7 } : {}),
+      },
     },
     shape: { borderRadius: tokens.radii.control },
     typography: {
@@ -364,9 +396,12 @@ export function createAppTheme(mode: ThemeMode): Theme {
             backgroundColor: c.background,
             color: c.textPrimary,
             lineHeight: 1.5,
-            backgroundImage: DOTS,
-            backgroundSize: tokens.texture.size,
-            backgroundAttachment: 'fixed',
+            // A soft warm wash at the top, then the fine dot grain.
+            backgroundImage: `${c.wash}, ${DOTS}`,
+            backgroundSize: `auto, ${tokens.texture.size}`,
+            backgroundRepeat: 'no-repeat, repeat',
+            backgroundAttachment: 'fixed, fixed',
+            backgroundPosition: 'top center, top left',
           },
         },
       },
@@ -451,27 +486,39 @@ export function createAppTheme(mode: ThemeMode): Theme {
           },
         },
       },
-      MuiToggleButton: {
-        styleOverrides: {
-          root: {
-            color: c.textPrimary,
-            borderColor: c.border,
-            minHeight: 44,
-            '&:active:not(.Mui-disabled)': { transform: 'scale(0.995)' },
-            '@media (prefers-reduced-motion: reduce)': {
-              '&:active:not(.Mui-disabled)': { transform: 'none' },
-            },
-            transition: `background-color ${tokens.motion.fast} ease-out, color ${tokens.motion.fast} ease-out, border-color ${tokens.motion.fast} ease-out`,
-            '&.Mui-selected': {
-              backgroundColor: c.primaryLight,
-              color: c.primarySoftText,
-              '&:hover': { backgroundColor: c.primaryLight },
-            },
-          },
-        },
-      },
       MuiSwitch: {
         styleOverrides: {
+          root: {
+            // Nothing in this app is pure white, the switch included.
+            '& .MuiSwitch-switchBase': {
+              color: c.surfaceElevated,
+              '& .PrivateSwitchBase-input': {
+                color: c.textPrimary,
+              },
+            },
+            '& .MuiSwitch-thumb': {
+              backgroundColor: c.surfaceElevated,
+              border: `1px solid ${c.borderStrong}`,
+              boxShadow: '0 1px 2px rgba(12,9,5,0.28)',
+            },
+            '& .MuiSwitch-track': {
+              backgroundColor: c.surfaceSunken,
+              border: `1px solid ${c.borderStrong}`,
+              opacity: 1,
+            },
+            '& .MuiSwitch-switchBase.Mui-checked': {
+              color: c.primary,
+              '& .MuiSwitch-thumb': {
+                backgroundColor: c.onPrimary,
+                borderColor: c.primaryDark,
+              },
+              '& + .MuiSwitch-track': {
+                backgroundColor: c.primary,
+                borderColor: c.primaryDark,
+                opacity: 1,
+              },
+            },
+          },
           thumb: {
             transition: `left ${tokens.motion.fast} ease-out, transform ${tokens.motion.fast} ease-out, background-color ${tokens.motion.fast} ease-out`,
           },
@@ -480,11 +527,36 @@ export function createAppTheme(mode: ThemeMode): Theme {
           },
         },
       },
+      MuiToggleButton: {
+        styleOverrides: {
+          root: {
+            color: c.textSecondary,
+            backgroundColor: c.surfaceElevated,
+            borderColor: c.border,
+            minHeight: 44,
+            '&:active:not(.Mui-disabled)': { transform: 'scale(0.995)' },
+            '@media (prefers-reduced-motion: reduce)': {
+              '&:active:not(.Mui-disabled)': { transform: 'none' },
+            },
+            transition: `background-color ${tokens.motion.fast} ease-out, color ${tokens.motion.fast} ease-out, border-color ${tokens.motion.fast} ease-out`,
+            '&.Mui-selected': {
+              backgroundColor: c.primary,
+              color: c.onPrimary,
+              borderColor: c.primaryDark,
+              '&:hover': { backgroundColor: c.primary },
+            },
+          },
+        },
+      },
       MuiSlider: {
         styleOverrides: {
           rail: { backgroundColor: c.border, opacity: 1 },
           track: { border: 'none' },
           thumb: {
+            '& input': {
+              backgroundColor: 'transparent',
+              color: 'inherit',
+            },
             '&:focus-visible': {
               outline: `2px solid ${c.focusRing}`,
               outlineOffset: 2,
@@ -523,6 +595,8 @@ export function createAppTheme(mode: ThemeMode): Theme {
       MuiLink: {
         styleOverrides: {
           root: {
+            '&.MuiLink-underlineAlways': { textDecorationColor: c.accent },
+            '&.MuiLink-underlineHover:hover': { textDecorationColor: c.accent },
             '&:focus-visible': {
               outline: `2px solid ${c.focusRing}`,
               outlineOffset: 2,

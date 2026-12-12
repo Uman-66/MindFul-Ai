@@ -113,7 +113,7 @@ export default function Crisis() {
                         gap: 0.5,
                         minHeight: 44,
                         fontWeight: 600,
-                        color: 'primary.main',
+                        color: 'var(--mp-accent-text)',
                         py: 0.5,
                         ...focusLink,
                       }}

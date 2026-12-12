@@ -233,8 +233,9 @@ export default function TrendChart({ points, label }: TrendChartProps) {
                   height: isActive ? 12 : 9,
                   transform: 'translate(-50%, -50%)',
                   borderRadius: '50%',
-                  bgcolor: isActive ? lineColour : dotColour,
-                  border: `2px solid ${lineColour}`,
+                  // The point you touch takes the terracotta.
+                  bgcolor: isActive ? areaColour : dotColour,
+                  border: `2px solid ${isActive ? areaColour : lineColour}`,
                   boxSizing: 'border-box',
                   transition: `background-color ${tokens.motion.fast} ease-out`,
                   ...(reduced
@@ -270,6 +271,7 @@ export default function TrendChart({ points, label }: TrendChartProps) {
                   m: 0,
                   border: 'none',
                   bgcolor: 'transparent',
+                  color: 'inherit',
                   cursor: 'pointer',
                   borderRadius: '4px',
                   '&:focus-visible': {

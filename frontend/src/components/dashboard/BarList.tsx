@@ -63,7 +63,7 @@ export default function BarList({ items, emptyLine }: BarListProps) {
                 borderRadius: tokens.radii.pill,
                 bgcolor: 'primary.main',
                 backgroundImage:
-                  'linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0))',
+                  'linear-gradient(180deg, rgba(255,252,245,0.18), rgba(255,252,245,0))',
                 transformOrigin: 'left center',
                 animation: `mp-bar ${motion.duration.slow + 120}ms ${motion.easing.enter} both`,
                 animationDelay: `${Math.min(index * motion.barStagger, 240)}ms`,

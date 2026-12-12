@@ -69,8 +69,9 @@ Node 20 or newer is expected.
   system asks for less motion.
 - **Texture pass.** Cards got layered shadows, a top highlight and a faint dot
   grid. The bars, chart, app bar and empty states got the same treatment.
-- **Warm palette.** The blue and indigo are gone. Both modes are sand, forest
-  green and amber now, and the dot grid and shadows were re-tuned to match.
+- **Warm palette.** The blue and indigo are gone. Both modes are warm parchment,
+  olive, terracotta and gold now, with soft dot grain, warm shadows and no pure
+  white or pure black.
 - **Sign in, saved days and the safety check.** A real `/signin` page, check-ins
   that survive a reload in `mp.entries`, and a calm inline card when the words
   suggest self-harm.
@@ -87,26 +88,33 @@ Colours come from `src/theme.ts` only. A page must not hold a hex value: the
 
 | Name | Light | Dark |
 | --- | --- | --- |
-| background | `#FAF7F2` | `#14150F` |
-| surface | `#FFFFFF` | `#1C1E16` |
-| surface elevated | `#F4EFE6` | `#24271C` |
-| border | `#E4DCCF` | `#333629` |
-| text | `#1E2019` | `#F1EEE6` |
-| muted text | `#6B6F63` | `#A8AC9B` |
-| soft text | `#8A8F80` | `#8B8F7E` |
-| primary | `#2F6F55` | `#6FB894` |
-| primary dark | `#245243` | `#4E9A78` |
-| primary soft | `#E6F0EA` | `#23342A` |
-| text on primary soft | `#1F4E3C` | `#B9E3CC` |
-| accent | `#C97B2E` | `#E0A356` |
-| accent soft | `#F8EBDC` | `#33291B` |
-| good | `#2F7D53` | `#5FB98A` |
-| warn | `#B4762A` | `#D9A24F` |
-| focus ring | `#4E9A78` | `#8FD0AF` |
+| background | `#FAF4E8` | `#191710` |
+| surface | `#FFFCF5` | `#231F17` |
+| surface elevated | `#F2EADB` | `#2C2820` |
+| surface sunken | `#F4EEE1` | `#1E1B13` |
+| border | `#E2D7C1` | `#3B3527` |
+| border strong | `#CFC1A4` | `#4E4633` |
+| text | `#221F19` | `#F5EEDD` |
+| muted text | `#6E6455` | `#B3A791` |
+| soft text | `#706655` | `#9B9078` |
+| primary | `#4A5726` | `#A9C06B` |
+| primary dark | `#38421D` | `#8AA352` |
+| primary soft | `#E9ECDA` | `#2A2F1F` |
+| text on primary soft | `#33401C` | `#DCE7BD` |
+| text on primary | `#FBF7EC` | `#171B10` |
+| accent | `#B4562F` | `#E0805A` |
+| accent soft | `#F7E4D9` | `#3A2820` |
+| accent text | `#8C3F20` | `#F0B394` |
+| gold | `#C79A3C` | `#DDB45E` |
+| gold ink | `#8E6818` | `#DDB45E` |
+| good | `#49733D` | `#7FB37A` |
+| warn | `#966516` | `#DDB45E` |
+| focus ring | `#6E7F3A` | `#BCCE8C` |
 
-There is no red in the app. Error and warning states use the amber, and the
-stress slider runs from the good green to the warn amber. Dark mode is a warm
-off-black, never pure black, and the text is never pure white.
+There is no red in the app. Error and warning states use the warm ochre or gold,
+and the stress slider runs from the good green to the warn ochre. Light surfaces
+stay warm parchment rather than pure white, and dark mode is a warm off-black,
+never pure black.
 
 ### Type
 
@@ -189,8 +197,8 @@ Rules that hold everywhere:
 
 ### Focus
 
-Every control shows a 2px focus ring, offset 2px: `#4E9A78` in light,
-`#8FD0AF` in dark. It comes from the theme, so links, buttons, switches and the
+Every control shows a 2px focus ring, offset 2px: `#6E7F3A` in light,
+`#BCCE8C` in dark. It comes from the theme, so links, buttons, switches and the
 chart points all get it.
 
 ### Content rules

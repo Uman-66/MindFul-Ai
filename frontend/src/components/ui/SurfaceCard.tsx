@@ -45,9 +45,21 @@ export default function SurfaceCard({
                 </Box>
               ) : null}
               {title ? (
-                <Typography variant="h2" component="h2">
-                  {title}
-                </Typography>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                  <Box
+                    aria-hidden
+                    sx={{
+                      flexShrink: 0,
+                      width: 2,
+                      height: 18,
+                      borderRadius: 1,
+                      bgcolor: tokens.colors.primary,
+                    }}
+                  />
+                  <Typography variant="h2" component="h2">
+                    {title}
+                  </Typography>
+                </Box>
               ) : null}
               {subtitle ? (
                 <Typography variant="caption" color="text.secondary">

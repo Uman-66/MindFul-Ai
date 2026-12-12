@@ -15,7 +15,7 @@ export default function Kicker({ children }: KickerProps) {
         fontWeight: 600,
         letterSpacing: '0.12em',
         textTransform: 'uppercase',
-        color: 'text.secondary',
+        color: 'var(--mp-accent-text)',
       }}
     >
       {children}

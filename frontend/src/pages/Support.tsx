@@ -148,7 +148,7 @@ export default function Support() {
             gap: 0.5,
             minHeight: 44,
             py: 0.5,
-            color: 'primary.main',
+            color: 'var(--mp-accent-text)',
             fontWeight: 500,
             '&:hover': { textDecoration: 'underline' },
             '&:focus-visible': {

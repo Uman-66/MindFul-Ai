@@ -24,7 +24,7 @@ export default function TrajectoryCard({ data }: TrajectoryCardProps) {
 
   const colour =
     data.direction === 'up'
-      ? tokens.colors.warning
+      ? tokens.colors.goldInk
       : data.direction === 'down'
         ? tokens.colors.success
         : tokens.colors.textSecondary;

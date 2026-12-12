@@ -35,6 +35,17 @@ export default function PageTitle({ kicker, title, subtitle, action }: PageTitle
         <Typography variant="h1" component="h1">
           {title}
         </Typography>
+        {/* A short olive rule marks the head of the page. */}
+        <Box
+          aria-hidden
+          sx={{
+            mt: 1.25,
+            width: 40,
+            height: 2,
+            borderRadius: 1,
+            bgcolor: tokens.colors.primary,
+          }}
+        />
         {subtitle ? (
           <Typography
             variant="body1"
