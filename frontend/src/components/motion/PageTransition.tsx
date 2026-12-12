@@ -23,7 +23,7 @@ export default function PageTransition({ children, pathname }: PageTransitionPro
       sx={
         quiet
           ? undefined
-          : { animation: 'mp-rise 180ms cubic-bezier(0.2, 0, 0, 1) both' }
+          : { animation: 'mp-page 220ms cubic-bezier(0.22, 0.61, 0.36, 1) both' }
       }
     >
       {children}

@@ -11,6 +11,7 @@ import {
 
 import PageTitle from '../components/ui/PageTitle';
 import SurfaceCard from '../components/ui/SurfaceCard';
+import StepProgress from '../components/checkin/StepProgress';
 import {
   clearDraft,
   readDraft,
@@ -196,6 +197,8 @@ export default function Context() {
         title="Sleep, study and stress"
         subtitle="Move the sliders. Your values save as a draft."
       />
+
+      <StepProgress step={3} />
 
       <SurfaceCard title="Your day">
         <Box sx={{ mb: 3 }}>

@@ -6,7 +6,7 @@ about sleep and workload, and then sees one score per day with the parts that
 shaped it.
 
 This folder is the whole UI. There is no server call in this version: the data
-is mock data plus a draft in the browser.
+is mock data, a local account and real saved days in the browser.
 
 Stack: React 19, TypeScript, Vite 8, Material UI 7, react-router-dom 7, Inter.
 
@@ -34,17 +34,18 @@ Node 20 or newer is expected.
 
 | Route | Page | What it does today |
 | --- | --- | --- |
-| `/` | Welcome | Explains the three steps, shows the "not a diagnosis" note, takes terms and voice consent, then enters the app. |
+| `/` | Welcome | Explains the three steps, shows the "not a diagnosis" note, takes terms and voice consent, then enters the app. A signed-in visitor goes straight to `/today`. |
+| `/signin` | Sign in | Email and password with calm validation, a primary "Sign in", a "Continue with email link" button, and a line that accounts are local. Writes `mp.user` and goes to `/today`. |
 | `/today` | Today | Greets the person, shows the three check-in steps for today, the 7-day dot row and the current streak. |
-| `/checkin/journal` | Journal | Step one: a text area for the day, word count, and a draft saved to localStorage as you type. |
-| `/checkin/voice` | Voice | Step two: an optional 30-second recording with a live level meter, play back, record again or delete. |
+| `/checkin/journal` | Journal | Step one: a text area for the day, word count, and a draft saved to localStorage as you type. Shows the safety card when the words suggest self-harm. |
+| `/checkin/voice` | Voice | Step two: an optional 30-second recording with a live level meter, play back, record again or delete, and an optional short transcript. |
 | `/checkin/context` | Context | Step three: sliders for sleep, study and activity, a workload choice, and a stress rating. Saves the entry. |
 | `/checkin/done` | Done | Confirms the save and points to the dashboard or back to Today. |
 | `/dashboard` | Dashboard | Range switch (7, 14, 30 days), score with the change since last week, line chart, direction, four contribution bars and the newest entries. |
 | `/dashboard/entry/:id` | Entry detail | One saved day: the date, the score, the parts with percentages, the journal text with the words that moved the score marked, and a voice line. |
 | `/support` | Support | Help cards that open in place: talk to someone now, coping tools, who to tell, and how the app works. |
 | `/support/crisis` | Crisis | Helplines for Pakistan with `tel:` links, three short steps, a call button and a quiet way back. No animation here. |
-| `/settings` | Settings | Profile, dark mode, four consent switches, a JSON export of the saved days, a two-step delete, and about rows. |
+| `/settings` | Settings | Profile, dark mode, four consent switches, a JSON export of the saved days, a two-step delete, sign out, and about rows. |
 | anything else | Not found | "Page not found" with a way back to Today. |
 
 ## What we built, in order
@@ -62,12 +63,20 @@ Node 20 or newer is expected.
 - **Support and crisis.** Help that does not alarm: cards that open in place and
   a fast page with real phone numbers and three steps.
 - **Settings.** Consent switches, a working JSON export, a confirm-then-clear
-  delete, and a plain note that sign out is not available yet.
+  delete, and sign out.
 - **Dark mode and motion.** Two palettes with the same key names, a toggle in
   the app bar and in Settings, and soft, short animation that stops when the
   system asks for less motion.
 - **Texture pass.** Cards got layered shadows, a top highlight and a faint dot
   grid. The bars, chart, app bar and empty states got the same treatment.
+- **Warm palette.** The blue and indigo are gone. Both modes are sand, forest
+  green and amber now, and the dot grid and shadows were re-tuned to match.
+- **Sign in, saved days and the safety check.** A real `/signin` page, check-ins
+  that survive a reload in `mp.entries`, and a calm inline card when the words
+  suggest self-harm.
+- **Polish.** A softer page change, a small press on primary buttons, a nav pill
+  that glides between items, and a progress bar between the three check-in
+  steps.
 
 ## Design rules in force
 
@@ -78,22 +87,26 @@ Colours come from `src/theme.ts` only. A page must not hold a hex value: the
 
 | Name | Light | Dark |
 | --- | --- | --- |
-| background | `#F7F9FC` | `#0B1020` |
-| surface | `#FFFFFF` | `#131A2E` |
-| border | `#E2E8F0` | `#243049` |
-| text primary | `#0F172A` | `#E7EDF7` |
-| text secondary | `#64748B` | `#93A2BC` |
-| primary | `#4F46E5` | `#818CF8` |
-| primary dark | `#3730A3` | `#6366F1` |
-| primary light | `#EEF2FF` | `#1E2745` |
-| text on primary light | `#3730A3` | `#C7D2FE` |
-| accent | `#14B8A6` | `#2DD4BF` |
-| accent light | `#CCFBF1` | `#10302C` |
-| good | `#22C55E` | `#4ADE80` |
-| warn | `#F59E0B` | `#FBBF24` |
-| focus ring | `#6366F1` | `#A5B4FC` |
+| background | `#FAF7F2` | `#14150F` |
+| surface | `#FFFFFF` | `#1C1E16` |
+| surface elevated | `#F4EFE6` | `#24271C` |
+| border | `#E4DCCF` | `#333629` |
+| text | `#1E2019` | `#F1EEE6` |
+| muted text | `#6B6F63` | `#A8AC9B` |
+| soft text | `#8A8F80` | `#8B8F7E` |
+| primary | `#2F6F55` | `#6FB894` |
+| primary dark | `#245243` | `#4E9A78` |
+| primary soft | `#E6F0EA` | `#23342A` |
+| text on primary soft | `#1F4E3C` | `#B9E3CC` |
+| accent | `#C97B2E` | `#E0A356` |
+| accent soft | `#F8EBDC` | `#33291B` |
+| good | `#2F7D53` | `#5FB98A` |
+| warn | `#B4762A` | `#D9A24F` |
+| focus ring | `#4E9A78` | `#8FD0AF` |
 
-Dark mode is off-black, never pure black, and the text is never pure white.
+There is no red in the app. Error and warning states use the amber, and the
+stress slider runs from the good green to the warn amber. Dark mode is a warm
+off-black, never pure black, and the text is never pure white.
 
 ### Type
 
@@ -112,6 +125,8 @@ Inter, loaded from `@fontsource/inter`, weights 400, 500, 600 and 700.
 - Spacing steps are 8px: `theme.spacing(1)` is 8px.
 - Card padding is 24px, page padding 16px on mobile and 32px on desktop.
 - Radii: card 12px, control 8px, pill 999px.
+- Cards carry two shadows, a 1px inner top highlight, and a dot grid at 5 to 7%
+  in a warm neutral.
 
 ### Light and dark
 
@@ -120,13 +135,25 @@ saved value the app follows `prefers-color-scheme`. `applyStoredTheme()` runs
 before the first paint, so a dark screen never flashes light. The toggle is an
 icon button in the app bar and a switch in Settings.
 
-Other keys: `mp.terms`, `mp.voiceConsent`, `mp.draft`, `mp.lastVoiceSeconds`,
-`mp.shareData`, `mp.reminderOn`, `mp.reminderSound`.
+Local keys:
+
+| Key | What it holds |
+| --- | --- |
+| `mp.theme` | `light` or `dark` |
+| `mp.user` | The signed-in user: name, email, signed-in time |
+| `mp.entries` | Every saved day, same shape as `mock/entries.ts` |
+| `mp.draft` | The check-in in progress |
+| `mp.voiceTranscript` | Typed copy of the voice note, inside the draft |
+| `mp.lastVoiceSeconds` | Voice length for the Done page |
+| `mp.terms`, `mp.voiceConsent` | The two welcome consents |
+| `mp.shareData`, `mp.reminderOn`, `mp.reminderSound` | The Settings switches |
 
 ### Motion
 
-- Page change: 180ms fade and an 8px rise.
+- Page change: 220ms fade with a 10px rise and a breath of scale.
 - Cards in a list: 40ms apart, capped at 240ms.
+- Nav pill: 240ms glide. Step bar: 260ms fill.
+- Primary buttons: a soft press to 0.985.
 - Buttons and switches: 120ms colour and transform.
 - The chart line draws in once, the bars grow once.
 - `prefers-reduced-motion: reduce` turns all of it off, in CSS and in the chart
@@ -135,8 +162,8 @@ Other keys: `mp.terms`, `mp.voiceConsent`, `mp.draft`, `mp.lastVoiceSeconds`,
 
 ### Focus
 
-Every control shows a 2px focus ring, offset 2px: `#6366F1` in light,
-`#A5B4FC` in dark. It comes from the theme, so links, buttons, switches and the
+Every control shows a 2px focus ring, offset 2px: `#4E9A78` in light,
+`#8FD0AF` in dark. It comes from the theme, so links, buttons, switches and the
 chart points all get it.
 
 ### Content rules
@@ -154,7 +181,10 @@ src/
   App.tsx             routes
   theme.ts            palettes, tokens, MUI theme per mode
   types.ts            shared data types
-  mock/               sample entries, profile, support items
+  lib/
+    auth.ts           signIn, signOut, getUser, useUser
+    safety.ts         the keyword list for the safety card
+  mock/               sample entries and profile
   pages/              one file per route
   components/
     AppShell.tsx      top bar, mobile bar, page frame
@@ -166,29 +196,58 @@ src/
     dashboard/        chart, bars, score, direction, recent rows, helpers
     support/          help cards
     settings/         setting row, local storage helpers
-    checkin/          draft storage and the in-memory entry store
+    checkin/          draft, entry store, safety card, step progress
 ```
+
+## Sign-in, and where a real provider goes
+
+Accounts are local for now. `src/lib/auth.ts` is the only file that knows this:
+
+- `signIn({ email, password })` builds a user from the email, writes `mp.user`
+  and returns the user. No password is checked or stored.
+- `signOut()` removes the key.
+- `getUser()` and `useUser()` read it, as a promise and as a hook.
+
+Swapping in Supabase means rewriting those four exports and nothing else:
+
+```ts
+// src/lib/auth.ts, later
+import { createClient } from '@supabase/supabase-js';
+
+const supabase = createClient(url, anonKey);
+
+export async function signIn({ email, password }: SignInInput) {
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) throw error;
+  return { name: nameFromEmail(email), email, signedInAt: new Date().toISOString() };
+}
+```
+
+Supabase is **not connected yet**. No keys, no package, no network call.
 
 ## Mock today, real later
 
-- Saved days come from `src/mock/entries.ts` (14 sample days). `addCheckin` in
-  `components/checkin/store.ts` adds a new day to an in-memory list for the
-  session. A page reload goes back to the sample days.
-- The draft (`mp.draft`), consent switches and theme are the only things kept in
-  localStorage.
+- `src/mock/entries.ts` holds 14 sample days. They are copied into `mp.entries`
+  the first time the app runs, or when that key is missing. After that the
+  browser copy is the truth, and a check-in survives a reload.
+- `src/mock/profile.ts` holds one sample student. A signed-in user overrides the
+  name and email on the Settings card.
 - There is no backend call yet. The score, the parts and the advice are
-  calculated in the page or read from the sample data.
-- `src/mock/profile.ts` holds one sample student.
+  calculated in `Context.tsx` from the sliders.
+- The safety card is a keyword check in `src/lib/safety.ts`. It is not a model
+  and it is not a diagnosis.
 
 ## Known gaps
 
-- **Delete all my data** clears the draft and the `mp.*` settings, but it cannot
-  clear the in-memory entry list: `store.ts` has no reset export.
-- **Dashboard range switch** works with a scripted click and with the keyboard,
-  but a real mouse click inside the preview panel did not register one time.
-  It needs a check in a normal browser.
+- **Supabase is not connected.** Sign-in is local: any email and any password of
+  6 characters or more works. The seam is `src/lib/auth.ts`.
+- **The voice transcript is not saved with the entry.** It stays in the draft
+  and is used only for the safety check. There is no speech-to-text yet.
+- **Delete all my data** clears the saved days, the draft, the two welcome
+  consents and the four Settings switches, and the list empties at once. It does
+  not clear `mp.theme` and it does not sign you out.
 - **Build size.** `npm run build` prints a warning that one chunk is larger than
   500 kB. It still builds. Code splitting is the fix when it matters.
-- **Sign out** is a note, not a button. There is no account system yet.
+- **No video.** The consent row exists, but there is no video check-in.
 - **Rozan** is listed on the crisis page without a number, because no number was
   supplied for this version. Ask the student support office for the current one.
