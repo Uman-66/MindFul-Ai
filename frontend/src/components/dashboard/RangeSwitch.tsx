@@ -43,7 +43,7 @@ export default function RangeSwitch({ value, onChange }: RangeSwitchProps) {
         },
         '& .MuiToggleButton-root.Mui-selected': {
           bgcolor: tokens.colors.primaryLight,
-          color: tokens.colors.primaryDark,
+          color: tokens.colors.primarySoftText,
           '&:hover': { bgcolor: tokens.colors.primaryLight },
         },
       }}

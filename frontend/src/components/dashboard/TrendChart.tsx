@@ -175,7 +175,7 @@ export default function TrendChart({ points, label }: TrendChartProps) {
           >
             <defs>
               <linearGradient id={fadeId} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor={areaColour} stopOpacity={0.34} />
+                <stop offset="0%" stopColor={areaColour} stopOpacity={0.26} />
                 <stop offset="100%" stopColor={areaColour} stopOpacity={0} />
               </linearGradient>
             </defs>

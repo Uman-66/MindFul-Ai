@@ -48,7 +48,7 @@ export default function BarList({ items, emptyLine }: BarListProps) {
               height: 10,
               p: '2px',
               borderRadius: tokens.radii.pill,
-              bgcolor: tokens.colors.background,
+              bgcolor: tokens.colors.surfaceElevated,
               border: `1px solid ${tokens.colors.border}`,
               boxShadow: `inset 0 1px 2px ${tokens.colors.border}`,
               overflow: 'hidden',

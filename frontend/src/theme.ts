@@ -11,9 +11,13 @@ export type ThemeMode = 'light' | 'dark';
 export type PaletteTokens = {
   background: string;
   surface: string;
+  /** Second surface: bar tracks, skeletons, quiet panels. */
+  surfaceElevated: string;
   border: string;
   textPrimary: string;
   textSecondary: string;
+  /** Third text tone for captions and axis labels. */
+  textSoft: string;
   primary: string;
   primaryDark: string;
   primaryLight: string;
@@ -42,72 +46,81 @@ export type PaletteTokens = {
 
 export const palettes: Record<ThemeMode, PaletteTokens> = {
   light: {
-    background: '#F7F9FC',
+    background: '#FAF7F2',
     surface: '#FFFFFF',
-    border: '#E2E8F0',
-    textPrimary: '#0F172A',
-    textSecondary: '#64748B',
-    primary: '#4F46E5',
-    primaryDark: '#3730A3',
-    primaryLight: '#EEF2FF',
-    primarySoftText: '#3730A3',
+    surfaceElevated: '#F4EFE6',
+    border: '#E4DCCF',
+    textPrimary: '#1E2019',
+    textSecondary: '#6B6F63',
+    textSoft: '#8A8F80',
+    primary: '#2F6F55',
+    primaryDark: '#245243',
+    primaryLight: '#E6F0EA',
+    primarySoftText: '#1F4E3C',
     onPrimary: '#FFFFFF',
-    accent: '#14B8A6',
-    accentLight: '#CCFBF1',
-    onAccent: '#0F172A',
-    success: '#22C55E',
-    warning: '#F59E0B',
-    error: '#EF4444',
-    focusRing: '#6366F1',
-    skeleton: '#E8EDF5',
-    texture: 'rgba(226,232,240,0.04)',
-    glass: 'rgba(255,255,255,0.74)',
-    dividerSoft: 'rgba(226,232,240,0.65)',
+    accent: '#C97B2E',
+    accentLight: '#F8EBDC',
+    onAccent: '#231A0F',
+    success: '#2F7D53',
+    warning: '#B4762A',
+    // No red in this app. Error states use the warm amber.
+    error: '#B4762A',
+    focusRing: '#4E9A78',
+    skeleton: '#F1EAE0',
+    texture: 'rgba(150,124,96,0.07)',
+    glass: 'rgba(250,247,242,0.78)',
+    dividerSoft: 'rgba(228,220,207,0.7)',
     cardHighlight: 'rgba(255,255,255,0.9)',
   },
   dark: {
-    background: '#0B1020',
-    surface: '#131A2E',
-    border: '#243049',
-    textPrimary: '#E7EDF7',
-    textSecondary: '#93A2BC',
-    primary: '#818CF8',
-    primaryDark: '#6366F1',
-    primaryLight: '#1E2745',
-    primarySoftText: '#C7D2FE',
-    onPrimary: '#0B1020',
-    accent: '#2DD4BF',
-    accentLight: '#10302C',
-    onAccent: '#0B1020',
-    success: '#4ADE80',
-    warning: '#FBBF24',
-    error: '#F59E0B',
-    focusRing: '#A5B4FC',
-    skeleton: '#1B2338',
-    texture: 'rgba(36,48,73,0.06)',
-    glass: 'rgba(19,26,46,0.72)',
-    dividerSoft: 'rgba(36,48,73,0.8)',
-    cardHighlight: 'rgba(231,237,247,0.08)',
+    background: '#14150F',
+    surface: '#1C1E16',
+    surfaceElevated: '#24271C',
+    border: '#333629',
+    textPrimary: '#F1EEE6',
+    textSecondary: '#A8AC9B',
+    textSoft: '#8B8F7E',
+    primary: '#6FB894',
+    primaryDark: '#4E9A78',
+    primaryLight: '#23342A',
+    primarySoftText: '#B9E3CC',
+    onPrimary: '#0E1A14',
+    accent: '#E0A356',
+    accentLight: '#33291B',
+    onAccent: '#1B1408',
+    success: '#5FB98A',
+    warning: '#D9A24F',
+    // No red in this app. Error states use the warm amber.
+    error: '#D9A24F',
+    focusRing: '#8FD0AF',
+    skeleton: '#23261B',
+    texture: 'rgba(241,238,230,0.05)',
+    glass: 'rgba(28,30,22,0.78)',
+    dividerSoft: 'rgba(51,54,41,0.85)',
+    cardHighlight: 'rgba(241,238,230,0.07)',
   },
 };
 
-/** Two layers: one tight, one wide and faint. */
+/**
+ * Two layers: one tight, one wide and faint.
+ * The ink is warm brown, not blue-grey, so it sits on the sand palette.
+ */
 export const shadows: Record<ThemeMode, { card: string; lift: string }> = {
   light: {
     card:
-      'inset 0 1px 0 rgba(255,255,255,0.9), 0 1px 2px rgba(15,23,42,0.05), 0 10px 30px -16px rgba(15,23,42,0.20)',
+      'inset 0 1px 0 rgba(255,255,255,0.9), 0 1px 2px rgba(74,58,36,0.06), 0 10px 30px -16px rgba(74,58,36,0.24)',
     lift:
-      'inset 0 1px 0 rgba(255,255,255,0.9), 0 2px 4px rgba(15,23,42,0.06), 0 16px 36px -14px rgba(15,23,42,0.24)',
+      'inset 0 1px 0 rgba(255,255,255,0.9), 0 2px 4px rgba(74,58,36,0.08), 0 16px 36px -14px rgba(74,58,36,0.28)',
   },
   dark: {
     card:
-      'inset 0 1px 0 rgba(231,237,247,0.08), 0 1px 2px rgba(0,0,0,0.45), 0 12px 32px -16px rgba(0,0,0,0.65)',
+      'inset 0 1px 0 rgba(241,238,230,0.07), 0 1px 2px rgba(8,9,5,0.5), 0 12px 32px -16px rgba(8,9,5,0.7)',
     lift:
-      'inset 0 1px 0 rgba(231,237,247,0.10), 0 2px 6px rgba(0,0,0,0.45), 0 18px 40px -14px rgba(0,0,0,0.70)',
+      'inset 0 1px 0 rgba(241,238,230,0.09), 0 2px 6px rgba(8,9,5,0.5), 0 18px 40px -14px rgba(8,9,5,0.76)',
   },
 };
 
-/** `#4F46E5` + 0.45 becomes `rgba(79,70,229,0.45)`. */
+/** `#2F6F55` + 0.45 becomes `rgba(47,111,85,0.45)`. */
 function withAlpha(hex: string, alpha: number): string {
   const value = hex.replace('#', '');
   const red = parseInt(value.slice(0, 2), 16);
@@ -146,9 +159,11 @@ export const tokens = {
   colors: {
     background: 'var(--mp-background)',
     surface: 'var(--mp-surface)',
+    surfaceElevated: 'var(--mp-surface-elevated)',
     border: 'var(--mp-border)',
     textPrimary: 'var(--mp-text-primary)',
     textSecondary: 'var(--mp-text-secondary)',
+    textSoft: 'var(--mp-text-soft)',
     primary: 'var(--mp-primary)',
     primaryDark: 'var(--mp-primary-dark)',
     primaryLight: 'var(--mp-primary-light)',
@@ -198,6 +213,11 @@ const keyframes = {
     from: { opacity: 0 },
     to: { opacity: 1 },
   },
+  // A softer page change: a small rise and a breath of scale.
+  '@keyframes mp-page': {
+    from: { opacity: 0, transform: 'translateY(10px) scale(0.995)' },
+    to: { opacity: 1, transform: 'none' },
+  },
   '@keyframes mp-bar': {
     from: { transform: 'scaleX(0)' },
     to: { transform: 'scaleX(1)' },
@@ -233,7 +253,11 @@ export function createAppTheme(mode: ThemeMode): Theme {
       mode,
       background: { default: c.background, paper: c.surface },
       divider: c.border,
-      text: { primary: c.textPrimary, secondary: c.textSecondary },
+      text: {
+        primary: c.textPrimary,
+        secondary: c.textSecondary,
+        disabled: c.textSoft,
+      },
       primary: {
         main: c.primary,
         dark: c.primaryDark,
@@ -322,10 +346,20 @@ export function createAppTheme(mode: ThemeMode): Theme {
             boxShadow: 'none',
             transition: `background-color ${tokens.motion.fast} ease-out, color ${tokens.motion.fast} ease-out, border-color ${tokens.motion.fast} ease-out, box-shadow ${tokens.motion.fast} ease-out, transform ${tokens.motion.fast} ease-out`,
             '&:active:not(.Mui-disabled)': { transform: 'translateY(1px)' },
+            '@media (prefers-reduced-motion: reduce)': {
+              '&:active:not(.Mui-disabled)': { transform: 'none' },
+            },
           },
           contained: {
             boxShadow: primaryShadow,
             '&:hover': { boxShadow: primaryShadow },
+            // A soft press, like a key that gives a little.
+            '&:active:not(.Mui-disabled)': {
+              transform: 'translateY(0) scale(0.985)',
+            },
+            '@media (prefers-reduced-motion: reduce)': {
+              '&:active:not(.Mui-disabled)': { transform: 'none' },
+            },
           },
         },
       },
@@ -398,6 +432,11 @@ export function createAppTheme(mode: ThemeMode): Theme {
       MuiSkeleton: {
         styleOverrides: {
           root: { backgroundColor: c.skeleton },
+        },
+      },
+      MuiAlert: {
+        styleOverrides: {
+          root: { borderRadius: tokens.radii.control },
         },
       },
       MuiChip: {
