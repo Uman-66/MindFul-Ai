@@ -196,6 +196,8 @@ export default function SignIn() {
             bgcolor: 'background.paper',
             border: `1px solid ${tokens.colors.border}`,
             boxShadow: tokens.shadows.card,
+            backgroundImage: tokens.texture.grain,
+            backgroundSize: tokens.texture.size,
             display: 'flex',
             flexDirection: 'column',
             gap: 2,
@@ -223,12 +225,14 @@ export default function SignIn() {
                 textTransform: 'none',
                 '&:hover': { bgcolor: tokens.colors.surfaceElevated },
               },
-              // The switch stays quiet: a soft tint, not a second solid button.
+              // The switch stays quiet: a raised tint and amber text, not a
+              // second solid button.
               '& .MuiToggleButton-root.Mui-selected': {
-                bgcolor: tokens.colors.primaryLight,
-                color: tokens.colors.primarySoftText,
+                bgcolor: tokens.colors.surfaceElevated,
+                color: tokens.colors.primary,
                 borderColor: tokens.colors.primary,
-                '&:hover': { bgcolor: tokens.colors.primaryLight },
+                fontWeight: 600,
+                '&:hover': { bgcolor: tokens.colors.surfaceElevated },
               },
             }}
           >

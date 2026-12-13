@@ -4,14 +4,14 @@ import type { Theme } from '@mui/material/styles';
 import { motion, ms } from './motion';
 
 /**
- * The app has one mode now: dark. The name stays a type so a component can
- * still ask for it, but there is no light palette to swap in.
+ * The app has one mode: dark. The name stays a type so a component can still
+ * ask for it, but there is no light palette.
  */
 export type ThemeMode = 'dark';
 
 /**
- * One colour set. Deep Birch: a dark green-grey ground, sage as the one action
- * colour, sand for scores and small highlights.
+ * One colour set. Graphite and amber: a neutral graphite ground, warm bone
+ * text, and amber as the one action colour.
  */
 export type PaletteTokens = {
   background: string;
@@ -36,7 +36,7 @@ export type PaletteTokens = {
   onPrimary: string;
   accent: string;
   accentLight: string;
-  /** Readable sand for words and links on a soft tint. */
+  /** Readable copper for words and links on a soft tint. */
   accentText: string;
   /** Readable text on a solid accent fill. */
   onAccent: string;
@@ -44,7 +44,7 @@ export type PaletteTokens = {
   gold: string;
   /** The gold as readable ink, for the trend arrow. */
   goldInk: string;
-  /** A hairline in sand, for the bar edges. */
+  /** A hairline in amber, for the bar edges. */
   hairline: string;
   success: string;
   warning: string;
@@ -57,44 +57,64 @@ export type PaletteTokens = {
 
 export const palettes: Record<ThemeMode, PaletteTokens> = {
   dark: {
-    background: '#0E1310',
-    surface: '#171D19',
-    surfaceElevated: '#202721',
-    surfaceSunken: '#121814',
-    border: '#303A33',
-    borderStrong: '#43524A',
-    textPrimary: '#E9EDE6',
-    textSecondary: '#A3AEA3',
-    textSoft: '#8A958A',
-    primary: '#A8BE8C',
-    primaryDark: '#8CA471',
-    primaryLight: '#232D22',
-    primarySoftText: '#D6E3C2',
-    onPrimary: '#10150F',
-    accent: '#CBB07C',
-    accentLight: '#2A2620',
-    accentText: '#E2CB9F',
-    onAccent: '#16120C',
-    gold: '#D8B36A',
-    goldInk: '#D8B36A',
-    hairline: 'rgba(203,176,124,0.24)',
-    success: '#93B98A',
-    warning: '#D8B36A',
-    // No red in this app. Error states use the sand gold.
-    error: '#D8B36A',
-    focusRing: '#B7CE9B',
-    skeleton: '#1E2520',
-    dividerSoft: 'rgba(48,58,51,0.9)',
+    background: '#0C0C0E',
+    surface: '#15151A',
+    surfaceElevated: '#1D1D23',
+    surfaceSunken: '#0F0F12',
+    border: '#2A2A32',
+    borderStrong: '#3C3C47',
+    textPrimary: '#F1EEE8',
+    textSecondary: '#A7A3A0',
+    textSoft: '#8B8783',
+    primary: '#E2B065',
+    primaryDark: '#C7964C',
+    primaryLight: '#2B2318',
+    primarySoftText: '#F2D8A6',
+    onPrimary: '#17120A',
+    accent: '#C98A63',
+    accentLight: '#2A211B',
+    accentText: '#E9BE9C',
+    onAccent: '#1A1210',
+    gold: '#E2B065',
+    goldInk: '#E2B065',
+    hairline: 'rgba(226,176,101,0.28)',
+    success: '#9FBE90',
+    warning: '#E2B065',
+    // No red in this app. Error states use the amber.
+    error: '#E2B065',
+    focusRing: '#F2CA8A',
+    skeleton: '#1B1B20',
+    dividerSoft: 'rgba(42,42,50,0.9)',
   },
 };
 
-/** Flat surfaces: one quiet shadow, and a slightly closer one on hover. */
+/** Depth: a top highlight, a tight shadow, and a wide soft one. */
 export const shadows: Record<ThemeMode, { card: string; lift: string }> = {
   dark: {
-    card: '0 1px 2px rgba(0,0,0,0.35), 0 10px 24px -20px rgba(0,0,0,0.9)',
-    lift: '0 1px 2px rgba(0,0,0,0.4), 0 14px 30px -20px rgba(0,0,0,0.95)',
+    card: 'inset 0 1px 0 rgba(255,255,255,0.05), 0 1px 2px rgba(0,0,0,0.5), 0 14px 34px -22px rgba(0,0,0,0.95)',
+    lift: 'inset 0 1px 0 rgba(255,255,255,0.08), 0 2px 6px rgba(0,0,0,0.5), 0 22px 44px -22px rgba(0,0,0,1)',
   },
 };
+
+/**
+ * Fine film grain, drawn as an inline SVG. It is texture, not an image file,
+ * and there is no motion in it.
+ */
+const GRAIN =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.075'/%3E%3C/svg%3E\")";
+
+/** A soft amber light at the top of the page, then the grain. */
+const WASH =
+  'radial-gradient(1100px 520px at 50% -12%, rgba(226,176,101,0.10), rgba(226,176,101,0) 70%)';
+
+/** `#E2B065` + 0.4 becomes `rgba(226,176,101,0.4)`. */
+function withAlpha(hex: string, alpha: number): string {
+  const value = hex.replace('#', '');
+  const red = parseInt(value.slice(0, 2), 16);
+  const green = parseInt(value.slice(2, 4), 16);
+  const blue = parseInt(value.slice(4, 6), 16);
+  return `rgba(${red},${green},${blue},${alpha})`;
+}
 
 /** `textPrimary` becomes `--mp-text-primary`. */
 function varName(key: string, prefix = 'mp'): string {
@@ -147,6 +167,11 @@ export const tokens = {
     focusRing: 'var(--mp-focus-ring)',
     skeleton: 'var(--mp-skeleton)',
     dividerSoft: 'var(--mp-divider-soft)',
+  },
+  /** Fine film grain for the page and for raised surfaces. */
+  texture: {
+    grain: GRAIN,
+    size: '160px 160px',
   },
   radii: {
     card: 12,
@@ -256,6 +281,7 @@ const reducedMotion = {
 /** Build the MUI theme. There is one mode. */
 export function createAppTheme(mode: ThemeMode = 'dark'): Theme {
   const c = palettes[mode];
+  const buttonGlow = `0 10px 24px -16px ${withAlpha(c.primary, 0.9)}`;
 
   return createTheme({
     palette: {
@@ -284,7 +310,7 @@ export function createAppTheme(mode: ThemeMode = 'dark'): Theme {
       error: { main: c.error },
       action: {
         disabled: c.textSecondary,
-        disabledBackground: c.border,
+        disabledBackground: c.surfaceElevated,
         disabledOpacity: 0.7,
       },
     },
@@ -311,11 +337,19 @@ export function createAppTheme(mode: ThemeMode = 'dark'): Theme {
             backgroundColor: c.background,
             color: c.textPrimary,
             lineHeight: 1.5,
+            // A soft amber light at the top, then fine grain over everything.
+            backgroundImage: `${WASH}, ${GRAIN}`,
+            backgroundSize: `auto, ${tokens.texture.size}`,
+            backgroundRepeat: 'no-repeat, repeat',
+            backgroundAttachment: 'fixed, fixed',
+            backgroundPosition: 'top center, top left',
           },
         },
       },
       MuiPaper: {
-        styleOverrides: { root: { backgroundImage: 'none' } },
+        styleOverrides: {
+          root: { backgroundImage: GRAIN, backgroundSize: tokens.texture.size },
+        },
       },
       MuiCard: {
         styleOverrides: {
@@ -323,7 +357,9 @@ export function createAppTheme(mode: ThemeMode = 'dark'): Theme {
             borderRadius: tokens.radii.card,
             border: `1px solid ${c.border}`,
             boxShadow: shadows[mode].card,
-            backgroundImage: 'none',
+            backgroundImage: GRAIN,
+            backgroundSize: tokens.texture.size,
+            transition: `box-shadow ${tokens.motion.base} ${tokens.motion.enter}, transform ${tokens.motion.base} ${tokens.motion.enter}, border-color ${tokens.motion.base} ${tokens.motion.enter}`,
           },
         },
       },
@@ -331,7 +367,7 @@ export function createAppTheme(mode: ThemeMode = 'dark'): Theme {
         styleOverrides: {
           root: {
             backgroundColor: c.surface,
-            borderBottom: `1px solid ${c.border}`,
+            borderBottom: `1px solid ${c.hairline}`,
             boxShadow: 'none',
           },
         },
@@ -342,13 +378,26 @@ export function createAppTheme(mode: ThemeMode = 'dark'): Theme {
             borderRadius: tokens.radii.control,
             minHeight: 44,
             boxShadow: 'none',
-            // Colour only. No press shift, no scale, no glow.
-            transition: `background-color ${tokens.motion.fast} ${tokens.motion.enter}, color ${tokens.motion.fast} ${tokens.motion.enter}, border-color ${tokens.motion.fast} ${tokens.motion.enter}`,
+            transition: `background-color ${tokens.motion.fast} ${tokens.motion.enter}, color ${tokens.motion.fast} ${tokens.motion.enter}, border-color ${tokens.motion.fast} ${tokens.motion.enter}, box-shadow ${tokens.motion.base} ${tokens.motion.enter}, transform ${tokens.motion.fast} ${tokens.motion.enter}`,
+            // A real press: the button sinks 1px and gives a little.
+            '&:active:not(.Mui-disabled)': { transform: 'translateY(1px) scale(0.985)' },
+            '@media (prefers-reduced-motion: reduce)': {
+              '&:active:not(.Mui-disabled)': { transform: 'none' },
+            },
           },
           contained: {
-            boxShadow: 'none',
-            '&:hover': { boxShadow: 'none' },
-            '&:active:not(.Mui-disabled)': { boxShadow: 'none' },
+            '&:hover': {
+              boxShadow: buttonGlow,
+              transform: 'translateY(-1px)',
+            },
+            '&:active:not(.Mui-disabled)': {
+              boxShadow: 'none',
+              transform: 'translateY(1px) scale(0.985)',
+            },
+            '@media (prefers-reduced-motion: reduce)': {
+              '&:hover': { transform: 'none' },
+              '&:active:not(.Mui-disabled)': { transform: 'none' },
+            },
           },
         },
       },
@@ -358,7 +407,11 @@ export function createAppTheme(mode: ThemeMode = 'dark'): Theme {
             // A 44px touch target, even at the small size.
             minWidth: 44,
             minHeight: 44,
-            transition: `background-color ${tokens.motion.fast} ${tokens.motion.enter}, color ${tokens.motion.fast} ${tokens.motion.enter}`,
+            transition: `background-color ${tokens.motion.fast} ${tokens.motion.enter}, color ${tokens.motion.fast} ${tokens.motion.enter}, transform ${tokens.motion.fast} ${tokens.motion.enter}`,
+            '&:active:not(.Mui-disabled)': { transform: 'scale(0.94)' },
+            '@media (prefers-reduced-motion: reduce)': {
+              '&:active:not(.Mui-disabled)': { transform: 'none' },
+            },
           },
         },
       },
@@ -430,7 +483,11 @@ export function createAppTheme(mode: ThemeMode = 'dark'): Theme {
             backgroundColor: c.surfaceElevated,
             borderColor: c.border,
             minHeight: 44,
-            transition: `background-color ${tokens.motion.fast} ease-out, color ${tokens.motion.fast} ease-out, border-color ${tokens.motion.fast} ease-out`,
+            transition: `background-color ${tokens.motion.fast} ease-out, color ${tokens.motion.fast} ease-out, border-color ${tokens.motion.fast} ease-out, transform ${tokens.motion.fast} ease-out`,
+            '&:active:not(.Mui-disabled)': { transform: 'scale(0.98)' },
+            '@media (prefers-reduced-motion: reduce)': {
+              '&:active:not(.Mui-disabled)': { transform: 'none' },
+            },
             '&.Mui-selected': {
               backgroundColor: c.primary,
               color: c.onPrimary,

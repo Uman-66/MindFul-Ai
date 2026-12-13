@@ -64,9 +64,12 @@ export const liftSx = {
   },
 } as const;
 
-/** Buttons give feedback with colour only. Nothing moves on press. */
+/** A real press: the control sinks 1px and gives a little. */
 export const pressSx = {
-  '&:active:not(.Mui-disabled)': { opacity: 0.9 },
+  '&:active:not(.Mui-disabled)': { transform: 'translateY(1px) scale(0.985)' },
+  '@media (prefers-reduced-motion: reduce)': {
+    '&:active:not(.Mui-disabled)': { transform: 'none' },
+  },
 } as const;
 
 /** Inline notices: down 6px and in, then the same way out. */

@@ -8,4 +8,6 @@ export const softPanelSx = {
   bgcolor: 'background.paper',
   border: `1px solid ${tokens.colors.border}`,
   boxShadow: tokens.shadows.card,
+  backgroundImage: tokens.texture.grain,
+  backgroundSize: tokens.texture.size,
 } as const;

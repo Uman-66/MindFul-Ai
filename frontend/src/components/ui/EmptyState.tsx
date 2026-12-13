@@ -45,6 +45,8 @@ export default function EmptyState({
           lineHeight: 0,
           bgcolor: tokens.colors.primaryLight,
           border: `1px solid ${tokens.colors.border}`,
+          backgroundImage: tokens.texture.grain,
+          backgroundSize: tokens.texture.size,
         }}
       >
         {icon}

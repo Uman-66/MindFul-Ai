@@ -22,6 +22,8 @@ export default function SafetyNote({ onDismiss }: SafetyNoteProps) {
         bgcolor: tokens.colors.accentLight,
         border: `1px solid ${tokens.colors.border}`,
         boxShadow: tokens.shadows.card,
+        backgroundImage: tokens.texture.grain,
+        backgroundSize: tokens.texture.size,
         animation: `mp-notice ${tokens.motion.base} ${tokens.motion.enter} both`,
         '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
       }}

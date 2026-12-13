@@ -67,7 +67,7 @@ With no values the app still starts: `src/lib/supabase.ts` exports
 | `/dashboard/entry/:id` | Entry detail | One saved day: the date, the score, the parts with percentages, the journal text with the words that moved the score marked, and a voice line. |
 | `/support` | Support | Help cards that open in place: talk to someone now, coping tools, who to tell, and how the app works. |
 | `/support/crisis` | Crisis | Helplines for Pakistan with `tel:` links, three short steps, a call button and a quiet way back. No animation here. |
-| `/settings` | Settings | Profile, dark mode, four consent switches, a JSON export of the saved days, a two-step delete, sign out, and about rows. |
+| `/settings` | Settings | Profile, four consent switches, a JSON export of the saved days, a two-step delete, sign out, and about rows. |
 | anything else | Not found | "Page not found" with a way back to Today. |
 
 ## What we built, in order
@@ -88,8 +88,10 @@ With no values the app still starts: `src/lib/supabase.ts` exports
   delete, and sign out.
 - **Soft motion.** Short, calm animation that stops when the system asks for
   less motion.
-- **Deep Birch.** The app is dark only now: a green-grey ground, sage as the one
-  action colour, and sand for scores. No dot grain, no top wash and no blur.
+- **Graphite and amber.** The app is dark only: a neutral graphite ground, warm
+  bone text, and amber as the one action colour. A soft amber light sits at the
+  top of the page, and a fine film grain covers the page and every raised
+  surface.
 - **Sign in, saved days and the safety check.** A real `/signin` page, check-ins
   that survive a reload in `mp.entries`, and a calm inline card when the words
   suggest self-harm.
@@ -107,36 +109,36 @@ Colours come from `src/theme.ts` only. A page must not hold a hex value: the
 
 ### Palette
 
-One palette: Deep Birch.
+One palette: Graphite and amber.
 
 | Name | Value |
 | --- | --- |
-| background | `#0E1310` |
-| surface | `#171D19` |
-| surface elevated | `#202721` |
-| surface sunken | `#121814` |
-| border | `#303A33` |
-| border strong | `#43524A` |
-| text | `#E9EDE6` |
-| muted text | `#A3AEA3` |
-| soft text | `#8A958A` |
-| primary (sage) | `#A8BE8C` |
-| primary dark | `#8CA471` |
-| primary soft | `#232D22` |
-| text on primary soft | `#D6E3C2` |
-| text on primary | `#10150F` |
-| accent (sand) | `#CBB07C` |
-| accent soft | `#2A2620` |
-| accent text | `#E2CB9F` |
-| text on accent | `#16120C` |
-| gold | `#D8B36A` |
-| gold ink | `#D8B36A` |
-| good | `#93B98A` |
-| warn | `#D8B36A` |
-| focus ring | `#B7CE9B` |
+| background | `#0C0C0E` |
+| surface | `#15151A` |
+| surface elevated | `#1D1D23` |
+| surface sunken | `#0F0F12` |
+| border | `#2A2A32` |
+| border strong | `#3C3C47` |
+| text | `#F1EEE8` |
+| muted text | `#A7A3A0` |
+| soft text | `#8B8783` |
+| primary (amber) | `#E2B065` |
+| primary dark | `#C7964C` |
+| primary soft | `#2B2318` |
+| text on primary soft | `#F2D8A6` |
+| text on primary | `#17120A` |
+| accent (copper) | `#C98A63` |
+| accent soft | `#2A211B` |
+| accent text | `#E9BE9C` |
+| text on accent | `#1A1210` |
+| gold | `#E2B065` |
+| gold ink | `#E2B065` |
+| good | `#9FBE90` |
+| warn | `#E2B065` |
+| focus ring | `#F2CA8A` |
 
-There is no red in the app. Error and warning states use the sand gold, and the
-stress slider runs from the good green to that sand. Nothing is pure black or
+There is no red in the app. Error and warning states use the amber, and the
+stress slider runs from the good green to that amber. Nothing is pure black or
 pure white.
 
 ### Type
@@ -162,10 +164,12 @@ fits; do not write a number that is not on the scale.
 - Radii: card 12px, control 8px, pill 999px.
 - Touch targets are at least 44px on every control.
 - Long text is capped at 66 characters a line (`tokens.layout.measure`).
-- Depth is one elevation per mode, plus one hover elevation:
-  `tokens.shadows.card` and `tokens.shadows.lift`. Cards also carry a 1px inner
-  top highlight and a dot grid at 5 to 7% in a warm neutral. Do not add a
-  shadow of your own.
+- Depth is one elevation, plus one hover elevation: `tokens.shadows.card` and
+  `tokens.shadows.lift`. Cards also carry a 1px inner top highlight. Do not add
+  a shadow of your own.
+- Texture is `tokens.texture.grain`: one inline SVG film grain, about 7% grey,
+  on the page, the cards, the quiet panels and the empty states. It is a still
+  layer, never animated. Do not add an image file for it.
 
 ### One mode
 
@@ -211,7 +215,9 @@ Rules that hold everywhere:
 - **Counts:** a score counts up once on mount, in 600ms, and never loops.
   `useCountUp` also sets the final value if frames are throttled.
 - **Chart:** the line draws once, the bars grow once, 30ms apart.
-- **Press:** nothing moves. A button changes colour only, in 120ms.
+- **Press:** a button sinks 1px and gives to 0.985, in 120ms. On hover a filled
+  button lifts 1px and takes a soft amber glow. Icon buttons press to 0.94 and
+  toggles to 0.98. All of it is off under reduced motion.
 - **Voice:** the ring breathes every 2.4s while recording, and is still when not.
 - `prefers-reduced-motion: reduce` turns all of it off, in CSS and in the chart
   and page wrapper, so nothing moves and nothing stays hidden.
