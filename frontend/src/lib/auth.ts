@@ -3,7 +3,7 @@ import {
   isAuthError,
   isAuthRetryableFetchError,
   isAuthWeakPasswordError,
-} from '@supabase/auth-js';
+} from '@supabase/supabase-js';
 import type { User } from '@supabase/supabase-js';
 
 import { supabase } from './supabase';
