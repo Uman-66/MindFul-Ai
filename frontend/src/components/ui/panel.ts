@@ -1,6 +1,6 @@
 import { tokens } from '../../theme';
 
-/** A raised, textured panel for loading placeholders. */
+/** A quiet panel for loading placeholders. Flat: no texture, one hairline. */
 export const softPanelSx = {
   p: 2,
   mb: 2,
@@ -8,6 +8,4 @@ export const softPanelSx = {
   bgcolor: 'background.paper',
   border: `1px solid ${tokens.colors.border}`,
   boxShadow: tokens.shadows.card,
-  backgroundImage: tokens.texture.dots,
-  backgroundSize: tokens.texture.size,
 } as const;

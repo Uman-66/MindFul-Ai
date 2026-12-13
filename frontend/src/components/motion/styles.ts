@@ -64,12 +64,9 @@ export const liftSx = {
   },
 } as const;
 
-/** Primary buttons and toggles only: a soft press. */
+/** Buttons give feedback with colour only. Nothing moves on press. */
 export const pressSx = {
-  '&:active:not(.Mui-disabled)': { transform: 'scale(0.995)' },
-  '@media (prefers-reduced-motion: reduce)': {
-    '&:active:not(.Mui-disabled)': { transform: 'none' },
-  },
+  '&:active:not(.Mui-disabled)': { opacity: 0.9 },
 } as const;
 
 /** Inline notices: down 6px and in, then the same way out. */

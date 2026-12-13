@@ -7,18 +7,15 @@ import '@fontsource/inter/600.css';
 import '@fontsource/inter/700.css';
 
 import App from './App';
-import {
-  ThemeModeProvider,
-  applyStoredTheme,
-} from './components/theme/ThemeModeProvider';
+import { AppTheme, applyStoredTheme } from './components/theme/AppTheme';
 
-// Pick light or dark before the first paint.
+// Drop the old light/dark choice, then mark the page dark before first paint.
 applyStoredTheme();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <ThemeModeProvider>
+    <AppTheme>
       <App />
-    </ThemeModeProvider>
+    </AppTheme>
   </StrictMode>,
 );

@@ -147,6 +147,7 @@ export default function SignIn() {
             display: 'inline-flex',
             alignItems: 'center',
             gap: 1,
+            minHeight: 44,
             mb: 4,
             textDecoration: 'none',
             color: 'text.primary',
@@ -195,8 +196,6 @@ export default function SignIn() {
             bgcolor: 'background.paper',
             border: `1px solid ${tokens.colors.border}`,
             boxShadow: tokens.shadows.card,
-            backgroundImage: tokens.texture.dots,
-            backgroundSize: tokens.texture.size,
             display: 'flex',
             flexDirection: 'column',
             gap: 2,
@@ -214,20 +213,22 @@ export default function SignIn() {
             disabled={submitting}
             onChange={handleModeChange}
             sx={{
-              bgcolor: tokens.colors.surface,
+              bgcolor: 'transparent',
               '& .MuiToggleButton-root': {
                 borderColor: tokens.colors.border,
-                bgcolor: tokens.colors.surfaceElevated,
+                bgcolor: 'transparent',
                 color: tokens.colors.textSecondary,
                 fontSize: 14,
                 fontWeight: 500,
                 textTransform: 'none',
+                '&:hover': { bgcolor: tokens.colors.surfaceElevated },
               },
+              // The switch stays quiet: a soft tint, not a second solid button.
               '& .MuiToggleButton-root.Mui-selected': {
-                bgcolor: tokens.colors.primary,
-                color: tokens.colors.onPrimary,
-                borderColor: tokens.colors.primaryDark,
-                '&:hover': { bgcolor: tokens.colors.primary },
+                bgcolor: tokens.colors.primaryLight,
+                color: tokens.colors.primarySoftText,
+                borderColor: tokens.colors.primary,
+                '&:hover': { bgcolor: tokens.colors.primaryLight },
               },
             }}
           >
@@ -299,12 +300,13 @@ export default function SignIn() {
           to="/"
           underline="none"
           sx={{
-            display: 'inline-block',
+            display: 'inline-flex',
+            alignItems: 'center',
+            minHeight: 44,
             mt: 2,
             color: 'text.secondary',
             fontSize: 14,
             fontWeight: 500,
-            py: 0.5,
             '&:hover': { color: 'text.primary' },
             '&:focus-visible': {
               outline: `2px solid ${tokens.colors.focusRing}`,

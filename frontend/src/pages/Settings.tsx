@@ -19,14 +19,11 @@ import LogoutIcon from '@mui/icons-material/Logout';
 import InfoIcon from '@mui/icons-material/Info';
 import LockIcon from '@mui/icons-material/Lock';
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
-import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined';
-import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined';
 
 import PageTitle from '../components/ui/PageTitle';
 import SurfaceCard from '../components/ui/SurfaceCard';
 import SettingRow from '../components/settings/SettingRow';
 import { noticeSx, pageStackSx, staggerChildrenSx } from '../components/motion/styles';
-import { useThemeMode } from '../components/theme/ThemeModeProvider';
 import {
   REMINDER_KEY,
   SHARE_KEY,
@@ -76,8 +73,6 @@ export default function Settings() {
   const navigate = useNavigate();
   const entries = useCheckins();
   const user = useUser();
-  const { mode, setMode } = useThemeMode();
-  const dark = mode === 'dark';
 
   const [voice, setVoice] = useState(() => readFlag(VOICE_KEY, profile.voiceConsent));
   const [shareData, setShareData] = useState(() => readFlag(SHARE_KEY, false));
@@ -157,37 +152,6 @@ export default function Settings() {
               {profile.year}
             </Typography>
           </Box>
-        </Box>
-      </SurfaceCard>
-
-      <SurfaceCard
-        kicker="Display"
-        title="Appearance"
-        subtitle="The app follows your system until you pick a mode."
-      >
-        <Box sx={listSx}>
-          <SettingRow
-            icon={
-              dark ? (
-                <DarkModeOutlinedIcon fontSize="small" />
-              ) : (
-                <LightModeOutlinedIcon fontSize="small" />
-              )
-            }
-            title="Dark mode"
-            line={
-              dark
-                ? 'On. Warm dark surfaces with olive and gold.'
-                : 'Off. Light surfaces with dark text.'
-            }
-            control={
-              <Switch
-                checked={dark}
-                onChange={(event) => setMode(event.target.checked ? 'dark' : 'light')}
-                inputProps={{ 'aria-label': 'Dark mode' }}
-              />
-            }
-          />
         </Box>
       </SurfaceCard>
 

@@ -86,14 +86,10 @@ With no values the app still starts: `src/lib/supabase.ts` exports
   a fast page with real phone numbers and three steps.
 - **Settings.** Consent switches, a working JSON export, a confirm-then-clear
   delete, and sign out.
-- **Dark mode and motion.** Two palettes with the same key names, a toggle in
-  the app bar and in Settings, and soft, short animation that stops when the
-  system asks for less motion.
-- **Texture pass.** Cards got layered shadows, a top highlight and a faint dot
-  grid. The bars, chart, app bar and empty states got the same treatment.
-- **Warm palette.** The blue and indigo are gone. Both modes are warm parchment,
-  olive, terracotta and gold now, with soft dot grain, warm shadows and no pure
-  white or pure black.
+- **Soft motion.** Short, calm animation that stops when the system asks for
+  less motion.
+- **Deep Birch.** The app is dark only now: a green-grey ground, sage as the one
+  action colour, and sand for scores. No dot grain, no top wash and no blur.
 - **Sign in, saved days and the safety check.** A real `/signin` page, check-ins
   that survive a reload in `mp.entries`, and a calm inline card when the words
   suggest self-harm.
@@ -107,39 +103,41 @@ With no values the app still starts: `src/lib/supabase.ts` exports
 ## Design rules in force
 
 Colours come from `src/theme.ts` only. A page must not hold a hex value: the
-`tokens.colors.*` values are CSS variables, so they follow the mode.
+`tokens.colors.*` values are CSS variables, all set from the one dark palette.
 
 ### Palette
 
-| Name | Light | Dark |
-| --- | --- | --- |
-| background | `#FAF4E8` | `#191710` |
-| surface | `#FFFCF5` | `#231F17` |
-| surface elevated | `#F2EADB` | `#2C2820` |
-| surface sunken | `#F4EEE1` | `#1E1B13` |
-| border | `#E2D7C1` | `#3B3527` |
-| border strong | `#CFC1A4` | `#4E4633` |
-| text | `#221F19` | `#F5EEDD` |
-| muted text | `#6E6455` | `#B3A791` |
-| soft text | `#706655` | `#9B9078` |
-| primary | `#4A5726` | `#A9C06B` |
-| primary dark | `#38421D` | `#8AA352` |
-| primary soft | `#E9ECDA` | `#2A2F1F` |
-| text on primary soft | `#33401C` | `#DCE7BD` |
-| text on primary | `#FBF7EC` | `#171B10` |
-| accent | `#B4562F` | `#E0805A` |
-| accent soft | `#F7E4D9` | `#3A2820` |
-| accent text | `#8C3F20` | `#F0B394` |
-| gold | `#C79A3C` | `#DDB45E` |
-| gold ink | `#8E6818` | `#DDB45E` |
-| good | `#49733D` | `#7FB37A` |
-| warn | `#966516` | `#DDB45E` |
-| focus ring | `#6E7F3A` | `#BCCE8C` |
+One palette: Deep Birch.
 
-There is no red in the app. Error and warning states use the warm ochre or gold,
-and the stress slider runs from the good green to the warn ochre. Light surfaces
-stay warm parchment rather than pure white, and dark mode is a warm off-black,
-never pure black.
+| Name | Value |
+| --- | --- |
+| background | `#0E1310` |
+| surface | `#171D19` |
+| surface elevated | `#202721` |
+| surface sunken | `#121814` |
+| border | `#303A33` |
+| border strong | `#43524A` |
+| text | `#E9EDE6` |
+| muted text | `#A3AEA3` |
+| soft text | `#8A958A` |
+| primary (sage) | `#A8BE8C` |
+| primary dark | `#8CA471` |
+| primary soft | `#232D22` |
+| text on primary soft | `#D6E3C2` |
+| text on primary | `#10150F` |
+| accent (sand) | `#CBB07C` |
+| accent soft | `#2A2620` |
+| accent text | `#E2CB9F` |
+| text on accent | `#16120C` |
+| gold | `#D8B36A` |
+| gold ink | `#D8B36A` |
+| good | `#93B98A` |
+| warn | `#D8B36A` |
+| focus ring | `#B7CE9B` |
+
+There is no red in the app. Error and warning states use the sand gold, and the
+stress slider runs from the good green to that sand. Nothing is pure black or
+pure white.
 
 ### Type
 
@@ -169,18 +167,17 @@ fits; do not write a number that is not on the scale.
   top highlight and a dot grid at 5 to 7% in a warm neutral. Do not add a
   shadow of your own.
 
-### Light and dark
+### One mode
 
-The choice is saved in localStorage as `mp.theme` (`light` or `dark`). With no
-saved value the app follows `prefers-color-scheme`. `applyStoredTheme()` runs
-before the first paint, so a dark screen never flashes light. The toggle is an
-icon button in the app bar and a switch in Settings.
+The app is dark only. There is no light palette and no mode switch. On boot,
+`applyStoredTheme()` in `src/components/theme/AppTheme.tsx` clears an old
+`mp.theme` value and marks the page dark before the first paint, so there is no
+light flash.
 
 Local keys:
 
 | Key | What it holds |
 | --- | --- |
-| `mp.theme` | `light` or `dark` |
 | `sb-<project>-auth-token` | The Supabase session. Keeps the person signed in across reloads. |
 | `mp.entries` | Every saved day, same shape as `mock/entries.ts` |
 | `mp.draft` | The check-in in progress |
@@ -214,7 +211,7 @@ Rules that hold everywhere:
 - **Counts:** a score counts up once on mount, in 600ms, and never loops.
   `useCountUp` also sets the final value if frames are throttled.
 - **Chart:** the line draws once, the bars grow once, 30ms apart.
-- **Press:** primary buttons and toggles only, to 0.995.
+- **Press:** nothing moves. A button changes colour only, in 120ms.
 - **Voice:** the ring breathes every 2.4s while recording, and is still when not.
 - `prefers-reduced-motion: reduce` turns all of it off, in CSS and in the chart
   and page wrapper, so nothing moves and nothing stays hidden.
@@ -250,7 +247,7 @@ src/
   pages/              one file per route
   components/
     AppShell.tsx      top bar, mobile bar, page frame
-    theme/            mode provider and storage
+    theme/            the app theme, dark only
     motion/           page transition, stagger helpers, count-up, reduced motion
     ui/               PageTitle, SurfaceCard, EmptyState, DisclaimerLine, Kicker
     today/            steps row, week dots, loading and error states

@@ -45,9 +45,6 @@ export default function EmptyState({
           lineHeight: 0,
           bgcolor: tokens.colors.primaryLight,
           border: `1px solid ${tokens.colors.border}`,
-          boxShadow: 'inset 0 1px 0 ' + tokens.colors.cardHighlight,
-          backgroundImage: tokens.texture.dots,
-          backgroundSize: tokens.texture.size,
         }}
       >
         {icon}

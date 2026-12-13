@@ -13,7 +13,6 @@ import {
   Avatar,
   Box,
   Container,
-  IconButton,
   Link as MuiLink,
   Menu,
   MenuItem,
@@ -26,12 +25,9 @@ import InsightsOutlinedIcon from '@mui/icons-material/InsightsOutlined';
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
 import LogoutOutlinedIcon from '@mui/icons-material/LogoutOutlined';
-import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined';
-import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined';
 
 import PageTransition from './motion/PageTransition';
 import { focusRingSx } from './motion/styles';
-import { useThemeMode } from './theme/ThemeModeProvider';
 import { signOut, useUser } from '../lib/auth';
 import { tokens } from '../theme';
 
@@ -54,11 +50,9 @@ export type AppShellProps = {
 export default function AppShell({ children }: AppShellProps) {
   const navigate = useNavigate();
   const location = useLocation();
-  const { mode, toggle } = useThemeMode();
   const user = useUser();
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const menuOpen = Boolean(anchorEl);
-  const dark = mode === 'dark';
   const initial = (user?.name ?? 'MindPulse').trim().charAt(0).toUpperCase() || 'M';
 
   const handleSignOut = async () => {
@@ -101,11 +95,9 @@ export default function AppShell({ children }: AppShellProps) {
         elevation={0}
         color="transparent"
         sx={{
-          bgcolor: tokens.colors.glass,
-          backdropFilter: 'blur(12px)',
-          WebkitBackdropFilter: 'blur(12px)',
-          // The bar sits on a hairline of gold.
-          borderBottom: `1px solid ${tokens.colors.hairline}`,
+          bgcolor: tokens.colors.surface,
+          // The bar sits on a hairline of sand.
+          borderBottom: `1px solid ${tokens.colors.border}`,
         }}
       >
         <Container
@@ -195,20 +187,6 @@ export default function AppShell({ children }: AppShellProps) {
 
             <Box sx={{ flexGrow: 1 }} />
 
-            <IconButton
-              onClick={toggle}
-              size="small"
-              aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
-              title={dark ? 'Switch to light mode' : 'Switch to dark mode'}
-              sx={{ color: 'text.secondary' }}
-            >
-              {dark ? (
-                <LightModeOutlinedIcon fontSize="small" />
-              ) : (
-                <DarkModeOutlinedIcon fontSize="small" />
-              )}
-            </IconButton>
-
             <Avatar
               component="button"
               aria-label={`Account menu for ${user?.name ?? 'this device'}`}
@@ -285,10 +263,8 @@ export default function AppShell({ children }: AppShellProps) {
           left: 0,
           right: 0,
           zIndex: (theme) => theme.zIndex.appBar,
-          bgcolor: tokens.colors.glass,
-          backdropFilter: 'blur(12px)',
-          WebkitBackdropFilter: 'blur(12px)',
-          borderTop: `1px solid ${tokens.colors.hairline}`,
+          bgcolor: tokens.colors.surface,
+          borderTop: `1px solid ${tokens.colors.border}`,
         }}
       >
         <Box sx={{ display: 'flex', justifyContent: 'space-around', py: 1 }}>
