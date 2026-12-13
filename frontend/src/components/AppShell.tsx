@@ -239,10 +239,10 @@ export default function AppShell({ children }: AppShellProps) {
               <MenuItem disabled sx={{ opacity: 1 }}>
                 <Box sx={{ minWidth: 0 }}>
                   <Typography variant="subtitle2" component="p" noWrap>
-                    {user?.name ?? 'Not signed in'}
+                    {user ? user.name : 'Not signed in'}
                   </Typography>
                   <Typography variant="caption" component="p" color="text.secondary" noWrap>
-                    {user?.email ?? 'Local account'}
+                    {user ? user.email : 'Check-ins stay on this device'}
                   </Typography>
                 </Box>
               </MenuItem>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { FormEvent } from 'react';
+import type { FormEvent, MouseEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   Box,
@@ -7,13 +7,17 @@ import {
   CircularProgress,
   Link as MuiLink,
   TextField,
+  ToggleButton,
+  ToggleButtonGroup,
   Typography,
 } from '@mui/material';
 
 import { noticeSx } from '../components/motion/styles';
-import { signIn } from '../lib/auth';
+import { signIn, signUp } from '../lib/auth';
 import { motion } from '../motion';
 import { tokens } from '../theme';
+
+type AuthMode = 'signin' | 'signup';
 
 type Errors = {
   email?: string;
@@ -22,12 +26,22 @@ type Errors = {
 };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MIN_PASSWORD_LENGTH = 8;
 
-/** One calm line under a field. Never red, never a shake. */
-function FieldError({ message }: { message?: string }) {
+/** One calm line for field or form feedback. Never red, never a shake. */
+function CalmError({ message, role }: { message?: string; role?: 'alert' }) {
   if (!message) return null;
   return (
-    <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 0.75, mt: 0.75, ...noticeSx }}>
+    <Box
+      role={role}
+      sx={{
+        display: 'flex',
+        alignItems: 'flex-start',
+        gap: 0.75,
+        mt: role ? 0 : 0.75,
+        ...noticeSx,
+      }}
+    >
       <Box
         aria-hidden
         sx={{
@@ -46,17 +60,16 @@ function FieldError({ message }: { message?: string }) {
   );
 }
 
-/**
- * Sign-in screen. Local only for now: there is no server and no password
- * check. The calls live in `lib/auth.ts`, so a real provider is one file away.
- */
+/** Sign-in and account-creation screen backed by `lib/auth.ts`. */
 export default function SignIn() {
   const navigate = useNavigate();
+  const [mode, setMode] = useState<AuthMode>('signin');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState<Errors>({});
   const [submitting, setSubmitting] = useState(false);
-  const [linkSent, setLinkSent] = useState(false);
+
+  const isSignUp = mode === 'signup';
 
   const validate = (): Errors => {
     const next: Errors = {};
@@ -67,39 +80,53 @@ export default function SignIn() {
     }
     if (!password) {
       next.password = 'Enter your password.';
-    } else if (password.length < 6) {
-      next.password = 'Use at least 6 characters.';
+    } else if (password.length < MIN_PASSWORD_LENGTH) {
+      next.password = `Use at least ${MIN_PASSWORD_LENGTH} characters.`;
     }
     return next;
   };
 
+  const handleModeChange = (
+    _event: MouseEvent<HTMLElement>,
+    next: AuthMode | null,
+  ) => {
+    if (!next || next === mode) return;
+    setMode(next);
+    setErrors({});
+  };
+
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setLinkSent(false);
     const found = validate();
     setErrors(found);
     if (Object.keys(found).length > 0) return;
 
     setSubmitting(true);
     try {
-      await signIn({ email, password });
+      if (isSignUp) {
+        await signUp({ email, password });
+      } else {
+        await signIn({ email, password });
+      }
       navigate('/today');
-    } catch {
-      setErrors({ form: 'We could not sign you in. Try again in a moment.' });
+    } catch (error) {
+      const fallback = isSignUp
+        ? 'We could not create your account right now. Try again in a moment.'
+        : 'We could not sign you in right now. Try again in a moment.';
+      setErrors({
+        form: error instanceof Error && error.message ? error.message : fallback,
+      });
       setSubmitting(false);
     }
   };
 
-  const handleEmailLink = () => {
-    const found: Errors = {};
-    if (!email.trim()) {
-      found.email = 'Enter your email address first.';
-    } else if (!EMAIL_PATTERN.test(email.trim())) {
-      found.email = 'Use an address like name@student.edu.';
-    }
-    setErrors(found);
-    setLinkSent(Object.keys(found).length === 0);
-  };
+  const submitLabel = isSignUp
+    ? submitting
+      ? 'Creating account…'
+      : 'Create an account'
+    : submitting
+      ? 'Signing in…'
+      : 'Sign in';
 
   return (
     <Box
@@ -148,10 +175,10 @@ export default function SignIn() {
             color: 'text.secondary',
           }}
         >
-          Welcome back
+          {isSignUp ? 'New account' : 'Welcome back'}
         </Typography>
         <Typography variant="h1" component="h1" sx={{ mt: 0.5 }}>
-          Sign in
+          {isSignUp ? 'Create an account' : 'Sign in'}
         </Typography>
         <Typography variant="body1" color="text.secondary" sx={{ mt: 1 }}>
           Your check-ins stay in this browser.
@@ -178,6 +205,36 @@ export default function SignIn() {
             '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
           }}
         >
+          <ToggleButtonGroup
+            exclusive
+            fullWidth
+            size="small"
+            value={mode}
+            aria-label="Account mode"
+            disabled={submitting}
+            onChange={handleModeChange}
+            sx={{
+              bgcolor: tokens.colors.surface,
+              '& .MuiToggleButton-root': {
+                borderColor: tokens.colors.border,
+                bgcolor: tokens.colors.surfaceElevated,
+                color: tokens.colors.textSecondary,
+                fontSize: 14,
+                fontWeight: 500,
+                textTransform: 'none',
+              },
+              '& .MuiToggleButton-root.Mui-selected': {
+                bgcolor: tokens.colors.primary,
+                color: tokens.colors.onPrimary,
+                borderColor: tokens.colors.primaryDark,
+                '&:hover': { bgcolor: tokens.colors.primary },
+              },
+            }}
+          >
+            <ToggleButton value="signin">Sign in</ToggleButton>
+            <ToggleButton value="signup">Create an account</ToggleButton>
+          </ToggleButtonGroup>
+
           <Box>
             <TextField
               label="Email"
@@ -196,7 +253,7 @@ export default function SignIn() {
                 inputLabel: { shrink: true },
               }}
             />
-            <FieldError message={errors.email} />
+            <CalmError message={errors.email} />
           </Box>
 
           <Box>
@@ -209,27 +266,17 @@ export default function SignIn() {
                 setErrors((prev) => ({ ...prev, password: undefined, form: undefined }));
               }}
               fullWidth
-              autoComplete="current-password"
+              autoComplete={isSignUp ? 'new-password' : 'current-password'}
               error={Boolean(errors.password)}
               slotProps={{
                 htmlInput: { 'aria-invalid': Boolean(errors.password) },
                 inputLabel: { shrink: true },
               }}
             />
-            <FieldError message={errors.password} />
+            <CalmError message={errors.password} />
           </Box>
 
-          {errors.form ? (
-            <Typography
-            variant="caption"
-            component="p"
-            color="text.secondary"
-            role="alert"
-            sx={noticeSx}
-          >
-            {errors.form}
-          </Typography>
-          ) : null}
+          <CalmError message={errors.form} role="alert" />
 
           <Button
             type="submit"
@@ -243,37 +290,9 @@ export default function SignIn() {
               ) : undefined
             }
           >
-            {submitting ? 'Signing in…' : 'Sign in'}
+            {submitLabel}
           </Button>
-
-          <Button
-            type="button"
-            variant="text"
-            fullWidth
-            onClick={handleEmailLink}
-            sx={{ color: 'text.secondary' }}
-          >
-            Continue with email link
-          </Button>
-
-          {linkSent ? (
-            <Typography
-              variant="caption"
-              component="p"
-              color="text.secondary"
-              role="status"
-              sx={noticeSx}
-            >
-              A sign-in link would go to {email.trim()}. Email links are not
-              connected yet, so use your password to continue.
-            </Typography>
-          ) : null}
         </Box>
-
-        <Typography variant="caption" component="p" color="text.secondary" sx={{ mt: 2 }}>
-          Accounts are local for now. Nothing is sent to a server, and no
-          password is stored.
-        </Typography>
 
         <MuiLink
           component={Link}

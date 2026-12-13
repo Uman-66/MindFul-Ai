@@ -5,10 +5,11 @@ A person writes a few lines, may add a short voice note, adds a little context
 about sleep and workload, and then sees one score per day with the parts that
 shaped it.
 
-This folder is the whole UI. There is no server call in this version: the data
-is mock data, a local account and real saved days in the browser.
+This folder is the whole UI. Sign-in is real, through Supabase Auth. There is
+no other server call: the data is mock data plus saved days in the browser.
 
-Stack: React 19, TypeScript, Vite 8, Material UI 7, react-router-dom 7, Inter.
+Stack: React 19, TypeScript, Vite 8, Material UI 7, react-router-dom 7,
+Supabase JS, Inter.
 
 ## Run it
 
@@ -30,12 +31,33 @@ hold `Ctrl` and click the URL, or open it by hand.
 
 Node 20 or newer is expected.
 
+## Environment
+
+Sign-in needs two variables. Copy the example file, then fill it in:
+
+```bash
+cp .env.example .env.local
+```
+
+| Variable | What it holds |
+| --- | --- |
+| `VITE_SUPABASE_URL` | The project URL, e.g. `https://abcdefgh.supabase.co` |
+| `VITE_SUPABASE_ANON_KEY` | The public anon key. Safe in the browser. |
+
+`.env.local` is git-ignored. On Vercel, add the same two variables to the
+project and redeploy. The anon key is public by design, because Row Level
+Security is what protects the data. The `service_role` key must never go into a
+`VITE_` variable or any other frontend file.
+
+With no values the app still starts: `src/lib/supabase.ts` exports
+`supabase = null` and sign-in falls back to a local account in `mp.user`.
+
 ## Pages
 
 | Route | Page | What it does today |
 | --- | --- | --- |
 | `/` | Welcome | Explains the three steps, shows the "not a diagnosis" note, takes terms and voice consent, then enters the app. A signed-in visitor goes straight to `/today`. |
-| `/signin` | Sign in | Email and password with calm validation, a primary "Sign in", a "Continue with email link" button, and a line that accounts are local. Writes `mp.user` and goes to `/today`. |
+| `/signin` | Sign in | Email and password with calm validation, a quiet switch between "Sign in" and "Create an account", and a calm error line in amber. Uses Supabase Auth and goes to `/today`. |
 | `/today` | Today | Greets the person, shows the three check-in steps for today, the 7-day dot row and the current streak. |
 | `/checkin/journal` | Journal | Step one: a text area for the day, word count, and a draft saved to localStorage as you type. Shows the safety card when the words suggest self-harm. |
 | `/checkin/voice` | Voice | Step two: an optional 30-second recording with a live level meter, play back, record again or delete, and an optional short transcript. |
@@ -75,6 +97,9 @@ Node 20 or newer is expected.
 - **Sign in, saved days and the safety check.** A real `/signin` page, check-ins
   that survive a reload in `mp.entries`, and a calm inline card when the words
   suggest self-harm.
+- **Real sign-in.** Supabase Auth replaced the local account. A reload keeps the
+  session, the account menu shows the real email, and the saved days stay in
+  the browser.
 - **Polish.** A softer page change, a small press on primary buttons, a nav pill
   that glides between items, and a progress bar between the three check-in
   steps.
@@ -156,7 +181,7 @@ Local keys:
 | Key | What it holds |
 | --- | --- |
 | `mp.theme` | `light` or `dark` |
-| `mp.user` | The signed-in user: name, email, signed-in time |
+| `sb-<project>-auth-token` | The Supabase session. Keeps the person signed in across reloads. |
 | `mp.entries` | Every saved day, same shape as `mock/entries.ts` |
 | `mp.draft` | The check-in in progress |
 | `mp.voiceTranscript` | Typed copy of the voice note, inside the draft |
@@ -218,7 +243,8 @@ src/
   motion.ts           the one motion scale: times, curves, distances
   types.ts            shared data types
   lib/
-    auth.ts           signIn, signOut, getUser, useUser
+    supabase.ts       the one Supabase client, or null without env vars
+    auth.ts           signIn, signUp, signOut, getUser, useUser
     safety.ts         the keyword list for the safety card
   mock/               sample entries and profile
   pages/              one file per route
@@ -235,31 +261,42 @@ src/
     checkin/          draft, entry store, safety card, step progress
 ```
 
-## Sign-in, and where a real provider goes
+## Sign-in
 
-Accounts are local for now. `src/lib/auth.ts` is the only file that knows this:
+Sign-in uses Supabase Auth. The browser talks to the project directly with the
+public anon key. `src/lib/supabase.ts` holds the one client, and
+`src/lib/auth.ts` is the only file that knows the provider.
 
-- `signIn({ email, password })` builds a user from the email, writes `mp.user`
-  and returns the user. No password is checked or stored.
-- `signOut()` removes the key.
-- `getUser()` and `useUser()` read it, as a promise and as a hook.
+- `signIn({ email, password })` calls `supabase.auth.signInWithPassword`.
+- `signUp({ email, password })` calls `supabase.auth.signUp`. With email
+  confirmation off, the session comes back at once and the person goes on to
+  `/today`.
+- `signOut()` clears the session, then clears the in-memory user either way.
+- `getUser()` reads `supabase.auth.getUser()`. `useUser()` subscribes to
+  `onAuthStateChange`, so a reload keeps the person signed in and a sign-out
+  clears them in every tab.
+- A leftover `mp.user` from the old local account is removed once, on load and
+  on sign-out, so nobody stays half signed in.
 
-Swapping in Supabase means rewriting those four exports and nothing else:
+### Saved entries are still local
 
-```ts
-// src/lib/auth.ts, later
-import { createClient } from '@supabase/supabase-js';
+Login is the only thing on Supabase. There are no tables and no rows: every
+check-in still lives in `mp.entries` in the browser, and it does not follow the
+person to another device. Clearing site data still deletes it.
 
-const supabase = createClient(url, anonKey);
+### Error text
 
-export async function signIn({ email, password }: SignInInput) {
-  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error) throw error;
-  return { name: nameFromEmail(email), email, signedInAt: new Date().toISOString() };
-}
-```
+Supabase errors become short, calm sentences with no codes. Amber, never red.
 
-Supabase is **not connected yet**. No keys, no package, no network call.
+| What went wrong | What the page says |
+| --- | --- |
+| Wrong email or password | `That email or password does not match.` |
+| Email already signed up | `An account with that email already exists. Try signing in instead.` |
+| Password under 8 characters | `Use a password of at least 8 characters.` |
+| No network | `Could not reach the sign-in service. Check your connection and try again.` |
+| Bad email format | `Enter a valid email address.` |
+| Too many attempts | `Too many attempts just now. Wait a moment and try again.` |
+| Anything else | `We could not sign you in right now. Try again in a moment.` |
 
 ## Mock today, real later
 
@@ -268,15 +305,16 @@ Supabase is **not connected yet**. No keys, no package, no network call.
   browser copy is the truth, and a check-in survives a reload.
 - `src/mock/profile.ts` holds one sample student. A signed-in user overrides the
   name and email on the Settings card.
-- There is no backend call yet. The score, the parts and the advice are
-  calculated in `Context.tsx` from the sliders.
+- There is no backend call beyond sign-in. The score, the parts and the advice
+  are calculated in `Context.tsx` from the sliders.
 - The safety card is a keyword check in `src/lib/safety.ts`. It is not a model
   and it is not a diagnosis.
 
 ## Known gaps
 
-- **Supabase is not connected.** Sign-in is local: any email and any password of
-  6 characters or more works. The seam is `src/lib/auth.ts`.
+- **Login only.** Supabase Auth handles sign-in, but there is no table and no
+  sync: the saved days stay in this browser. The seam for more is
+  `src/lib/auth.ts` and a `supabase.from(...)` call.
 - **The voice transcript is not saved with the entry.** It stays in the draft
   and is used only for the safety check. There is no speech-to-text yet.
 - **Delete all my data** clears the saved days, the draft, the two welcome
