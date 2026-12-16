@@ -1,1 +1,0 @@
-"""MindPulse backend package."""

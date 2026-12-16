@@ -1,2 +1,0 @@
-# Chat system
-TODO
